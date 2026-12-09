@@ -296,7 +296,7 @@ math {
 }
 
 .content .math-block {
-  display: flex;
+  display: block;
   overflow-x: auto;
   overflow-y: hidden;
   max-width: 100%;
@@ -305,10 +305,7 @@ math {
   -webkit-overflow-scrolling: touch;
 }
 
-.content .math-block > math[display="block"] {
-  display: block math;
-  flex: 0 0 auto;
-  margin: 0 auto;
+.content .math-block > math {
   font-size: 1.05em;
   color: var(--text-primary);
 }
@@ -691,7 +688,7 @@ footer .contain {
     text-align: left;
   }
 
-  .content .math-block > math[display="block"] {
+  .content .math-block > math {
     font-size: 0.95em;
   }
 
