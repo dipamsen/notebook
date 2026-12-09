@@ -1,4 +1,4 @@
-#import "../template.typ": blog-post, custom-css, diagram, hscroll, polyfill-html, output-format, canvas, boxed-content, boxed
+#import "../template.typ": blog-post, boxed, callout, canvas, custom-css, diagram, hscroll, theme
 #import "@preview/cetz:0.4.0"
 #import "@preview/fletcher:0.5.8" as fletcher: edge, node
 #import "@preview/zebraw:0.6.1": zebraw
@@ -59,9 +59,9 @@ The perceptron takes in a set of binary inputs, multiplies each by a correspondi
   edge((-2, 2), (0, 0), color[$b$], "-|>", label-sep: 0mm)
 
   node((2, 0), {
-    box(line(length: 3mm, stroke: white))
-    box(line(length: 6mm, stroke: white, angle: 90deg))
-    box(line(length: 3mm, stroke: white), baseline: -1.5em)
+    box(line(length: 3mm, stroke: theme.fg))
+    box(line(length: 6mm, stroke: theme.fg, angle: 90deg))
+    box(line(length: 3mm, stroke: theme.fg), baseline: -1.5em)
   }, stroke: 1pt, shape: circle)
   node((2, 0.5), $g(z)$)
   edge((0, 0), (2, 0), $z$, "-|>")
@@ -113,7 +113,7 @@ where $y$ is the desired output, $hat(y)$ is the perceptron's output, and $eta$ 
 
 Not only is the learning rule simple and elegant, but it also has a convergence guarantee: If the perceptron is capable of learning the training examples and classifying them correctly, then the learning rule will converge to a set of weights that correctly classifies all of the training examples; in a finite number of iterations. (*Convergence Theorem*)
 
-#boxed-content[
+#callout[
 *Convergence Theorem*: _Given a dataset $D$, such that $max ||x||_2 = beta$, and it is linearly separable by some unit vector $w^*$ by margin $gamma$:
 $
 gamma = min_(x) |w^* dot x|

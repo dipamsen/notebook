@@ -5,6 +5,8 @@
   "type": "module",
   "scripts": {
     "compile": "node scripts/compile.js",
+    "dev": "node scripts/dev.js",
+    "watch:pdf": "node scripts/dev.js --pdf",
     "serve": "serve"
   },
   "keywords": [],

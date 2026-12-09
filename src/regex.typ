@@ -1,13 +1,13 @@
-#import "../template.typ": blog-post, custom-css, diagram, hscroll, polyfill-html, output-format
+#import "../template.typ": adapt, blog-post, custom-css, diagram, hscroll, pick, polyfill-html, theme
 #import "@preview/cetz:0.4.0"
 #import "@preview/fletcher:0.5.8" as fletcher: edge, node
 #import "@preview/zebraw:0.6.1": zebraw
 
-#show: blog-post.with(title: "Regular Expressions: From theory to practice", date: datetime(
-  day: 30,
-  month: 6,
-  year: 2025,
-))
+#show: blog-post.with(
+  title: "Regular Expressions: From theory to practice",
+  date: datetime(day: 30, month: 6, year: 2025),
+  zebraw: true,
+)
 
 #show raw.where(lang: "regex"): polyfill-html(block: false, fix-color: false)
 
@@ -23,9 +23,9 @@
 
 #show link: set text(blue)
 
-#let th(col) = if output-format == "html" { col.darken(40%) } else { col }
+#let th = adapt
 #let b(it) = text(black, it)
-#let bgcolor = if output-format == "html" { rgb("#090609") } else { white } 
+#let bgcolor = theme.bg
 
 
 Regular expressions are a powerful tool for searching and manipulating text. They allow us to define patterns that can match specific sequences of characters. They find their use in most modern programming languages, text editors and command line tools. Let's explore them in a bit more detail.
@@ -307,7 +307,7 @@ Next, we need a general way to convert any given (parsed) regular expression, in
 
 The idea of the algorithm is to recursively create the NFA for the subexpressions, and then combine them based on the operations in the regular expression. The algorithm defines how to construct NFAs for each atomic node in the parse tree, and how to combine them based on the operations. ($N(r)$ represents the NFA for the regular expression `r`.)
 
-#let bg = if output-format == "html" { blue.darken(20%) } else { blue.lighten(60%) }
+#let bg = pick(blue.darken(20%), blue.lighten(60%))
 
 + For a character `c`:
 

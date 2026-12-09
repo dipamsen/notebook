@@ -1,0 +1,13 @@
+{
+  "title": "Dipam's Notebook",
+  "subtitle": "stuff about programming, math and more",
+  "author": "Dipam Sen",
+  "github": "dipamsen",
+  "url": "https://dipamsen.github.io/notebook",
+  "theme": {
+    "bg": "#0b0d10",
+    "fg": "#edf0f5",
+    "accent": "#3ecf8e",
+    "muted": "#626c7c"
+  }
+}

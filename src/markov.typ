@@ -1,10 +1,10 @@
-#import "../template.typ": blog-post, custom-css, diagram, hscroll, polyfill-html, output-format
+#import "../template.typ": blog-post, custom-css, diagram, hscroll, polyfill-html
 #import "@preview/cetz:0.4.0"
 #import "@preview/fletcher:0.5.8" as fletcher: edge, node
 #import "@preview/zebraw:0.6.1": zebraw
 
 #show: blog-post.with(title: "Markov Chains and Dynamic Programming", date: datetime(
-  day: 9,
+  day: 8,
   month: 5,
   year: 2026,
 ))

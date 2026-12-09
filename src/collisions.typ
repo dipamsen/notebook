@@ -1,4 +1,4 @@
-#import "../template.typ": blog-post, boxed, canvas, numbered
+#import "../template.typ": blog-post, boxed, canvas, numbered, theme
 #import "@preview/cetz:0.4.0"
 
 #show: blog-post.with(title: "Elastic Collisions", date: datetime(day: 31, month: 5, year: 2024))
@@ -26,7 +26,7 @@ There are two possible ways in which this can happen:
   import cetz.draw: *
   circle((0, 0), name: "a")
 
-  line((0, 0), (radius: 1.6, angle: 0deg), mark: (end: "stealth", fill: black), name: "v1")
+  line((0, 0), (radius: 1.6, angle: 0deg), mark: (end: "stealth", fill: theme.fg), name: "v1")
   content("v1.end", h(1mm) + $v_1$, anchor: "west")
   content("a", v(2mm) + $m_1$, anchor: "north")
 
@@ -34,7 +34,7 @@ There are two possible ways in which this can happen:
     translate((4, 0))
     circle((0, 0), name: "b")
 
-    line((0, 0), (radius: 1.5, angle: 0deg), mark: (end: "stealth", fill: black), name: "v2")
+    line((0, 0), (radius: 1.5, angle: 0deg), mark: (end: "stealth", fill: theme.fg), name: "v2")
     content("v2.end", h(1mm) + $v_2$, anchor: "west")
     content("b", v(2mm) + $m_2$, anchor: "north")
   })
@@ -45,7 +45,7 @@ There are two possible ways in which this can happen:
   import cetz.draw: *
   circle((0, 0), name: "a")
 
-  line((0, 0), (radius: 1.6, angle: 0deg), mark: (end: "stealth", fill: black), name: "v1")
+  line((0, 0), (radius: 1.6, angle: 0deg), mark: (end: "stealth", fill: theme.fg), name: "v1")
   content("v1.end", h(1mm) + $v'_1$, anchor: "west")
   content("a", v(2mm) + $m_1$, anchor: "north")
 
@@ -53,7 +53,7 @@ There are two possible ways in which this can happen:
     translate((4, 0))
     circle((0, 0), name: "b")
 
-    line((0, 0), (radius: 1.5, angle: 0deg), mark: (end: "stealth", fill: black), name: "v2")
+    line((0, 0), (radius: 1.5, angle: 0deg), mark: (end: "stealth", fill: theme.fg), name: "v2")
     content("v2.end", h(1mm) + $v'_2$, anchor: "west")
     content("b", v(2mm) + $m_2$, anchor: "north")
   })
@@ -125,14 +125,14 @@ only imparts force along the line of impact, the tangential velocities don't cha
 #let fig1 = canvas({
   import cetz.draw: *
   circle((0, 0), name: "a")
-  line((0, 0), (radius: 1.2, angle: 15deg), mark: (end: "stealth", fill: black), name: "v1")
+  line((0, 0), (radius: 1.2, angle: 15deg), mark: (end: "stealth", fill: theme.fg), name: "v1")
   content("v1.end", $v_1$, anchor: "north-west")
   content("a", v(2mm) + $m_1$, anchor: "north")
 
   translate((2 + calc.sqrt(2), -1))
 
   circle((0, 0), name: "b")
-  line((0, 0), (radius: 1.55, angle: 180deg), mark: (end: "stealth", fill: black), name: "v2")
+  line((0, 0), (radius: 1.55, angle: 180deg), mark: (end: "stealth", fill: theme.fg), name: "v2")
   content("v2.end", $v_2$, anchor: "north-west")
   content("b", v(2mm) + $m_2$, anchor: "north")
 })
@@ -140,14 +140,14 @@ only imparts force along the line of impact, the tangential velocities don't cha
 #let fig2 = canvas({
   import cetz.draw: *
   circle((0, 0), name: "a")
-  line((0, 0), (radius: 1.2, angle: 15deg), mark: (end: "stealth", fill: black), name: "v1")
+  line((0, 0), (radius: 1.2, angle: 15deg), mark: (end: "stealth", fill: theme.fg), name: "v1")
   content("v1.end", $v_1$, anchor: "north-west")
   content("a", v(2mm) + $m_1$, anchor: "north")
 
   translate((calc.sqrt(2), -calc.sqrt(2)))
 
   circle((0, 0), name: "b")
-  line((0, 0), (radius: 1.55, angle: 180deg), mark: (end: "stealth", fill: black), name: "v2")
+  line((0, 0), (radius: 1.55, angle: 180deg), mark: (end: "stealth", fill: theme.fg), name: "v2")
   content("v2.end", $v_2$, anchor: "north-west")
   content("b", v(2mm) + $m_2$, anchor: "north")
 

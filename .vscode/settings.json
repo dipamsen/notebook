@@ -1,7 +1,7 @@
 {
   "tinymist.rootPath": "${workspaceFolder}",
   "tinymist.exportTarget": "html",
-  "tinymist.typstExtraArgs": ["--input", "fmt=html"],
+  "tinymist.typstExtraArgs": ["--input", "fmt=html", "--input", "standalone=true"],
   "tinymist.fontPaths": ["assets/fonts"],
   "tinymist.outputPath": "$root/page/$name",
   "livePreview.defaultPreviewPath": "/page/markov.html"

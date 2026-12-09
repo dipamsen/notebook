@@ -1,165 +1,266 @@
-* {
+@font-face {
+  font-family: "Figtree";
+  src: url("assets/fonts/Figtree-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Figtree";
+  src: url("assets/fonts/Figtree-Medium.ttf") format("truetype");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Figtree";
+  src: url("assets/fonts/Figtree-SemiBold.ttf") format("truetype");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Figtree";
+  src: url("assets/fonts/Figtree-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: dark;
+  --bg: #0b0d10;
+  --border: rgba(255, 255, 255, 0.08);
+  --border-subtle: rgba(255, 255, 255, 0.06);
+
+  --text-primary: #edf0f5;
+  --text-body: #c4cad4;
+  --text-secondary: #8b95a5;
+  --text-muted: #626c7c;
+
+  --accent: #3ecf8e;
+  --accent-hover: #6be0ab;
+  --accent-soft: rgba(62, 207, 142, 0.12);
+
+  --font-sans: "Figtree", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+*,
+*::before,
+*::after {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
+}
 
-  color-scheme: dark;
-  --color-green: #49be86;
-  --color-accent: #77d9aa;
-  --color-dark-green: #157a49;
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 body {
-  font-family: "Open Sans", sans-serif;
-  background-color: #090609;
-  color: #878787;
-
-  font-size: 18px;
-
+  font-family: var(--font-sans);
+  background-color: var(--bg);
+  color: var(--text-body);
+  font-size: 16px;
+  line-height: 1.65;
   display: flex;
   flex-direction: column;
   min-height: 100vh;
 }
 
+::selection {
+  background: var(--accent-soft);
+  color: var(--accent-hover);
+}
+
 main {
-  /* max-width: 1000px; */
-  margin: 2rem auto;
-  padding: 0 3rem;
+  width: 100%;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 4.5rem 1.5rem 3.5rem;
   flex: 1;
+}
+
+/* Header */
+.site-header {
+  padding-bottom: 2rem;
+  border-bottom: 1px solid var(--border);
 }
 
 h1 {
-  font-size: 1.5rem;
-  margin-bottom: 1rem;
-  font-weight: normal;
-  color: #f9f6f9;
+  font-size: clamp(1.65rem, 4vw, 2rem);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+  color: var(--text-primary);
+  margin-bottom: 0.45rem;
 }
 
+.subtitle {
+  font-size: 1rem;
+  color: var(--text-secondary);
+}
+
+/* Posts List */
 .posts {
-  margin-top: 2rem;
+  margin-top: 0.5rem;
 }
 
 .post {
-  margin-bottom: 4rem;
-  border-radius: 5px;
+  padding: 1.65rem 0;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.post:last-child {
+  border-bottom: none;
+}
+
+.post-top {
   display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1.25rem;
+  margin-bottom: 0.45rem;
 }
 
-.post .info {
-  flex: 1;
-}
-
-.post .details {
-  display: flex;
-  flex-direction: column;
-  margin-bottom: 1rem;
-  gap: 1rem;
-}
-
-h2 {
-  font-size: 1.3rem;
-  color: var(--color-green);
-  font-weight: normal;
-  flex: 1;
+.post h2 {
+  font-size: 1.18rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.35;
   display: flex;
   flex-wrap: wrap;
-  column-gap: 0.5rem;
-
-  & a:hover {
-    color: var(--color-accent);
-  }
+  align-items: baseline;
+  column-gap: 0.6rem;
+  row-gap: 0.2rem;
 }
 
-.post .details .date {
-  font-size: 0.9rem;
-}
-
-a {
-  color: var(--color-green);
+.post-link {
+  color: var(--text-primary);
   text-decoration: none;
+  transition: color 0.15s ease;
 }
 
-
-footer {
-  padding: 1rem 2rem;
-  width: 100%;
-  margin: 1rem 0;
-
-  & .contain {
-    margin: 0 auto;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    max-width: 1000px;
-  }
-
-  & a {
-    color: #545454
-  }
-
-  & a:hover {
-    color: #878787;
-  }
+.post-link:hover {
+  color: var(--accent);
 }
 
-footer span {
-  display: flex;
-  gap: 1rem;
-  font-family: "Azeret Mono", monospace;
-  font-weight: normal;
-  font-size: 1rem;
+.date {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
-.dark {
-  display: none;
+.description {
+  font-size: 0.96rem;
+  line-height: 1.6;
+  color: var(--text-secondary);
+  max-width: 60ch;
 }
 
-.declare {
-  font-size: 1.2rem;
-  margin-bottom: 1rem;
-  color: #545454;
+/* Quiet PDF Link / Tag */
+.pdf {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 400;
+  color: var(--text-muted);
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+a.pdf:hover {
+  color: var(--text-primary);
 }
 
 .icon {
-  width: 0.8em;
-  vertical-align: -0.125em;
-  color: inherit;
+  width: 0.85em;
+  height: 0.85em;
+  flex-shrink: 0;
 }
 
 .github-icon {
-  width: 1.2em;
+  width: 1rem;
+  height: 1rem;
+  flex-shrink: 0;
 }
 
-.pdf {
-  color: #878787;
-
-  & span {
-    text-transform: uppercase;
-    font-size: 0.7em;
-    margin-left: 0.5em;
-  }
-
-  &:hover {
-    color: #f9f6f9
-  }
+/* Footer */
+footer {
+  width: 100%;
+  padding: 0 1.5rem 2.5rem;
 }
 
-header {
+footer .contain {
+  max-width: 720px;
+  margin: 0 auto;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border);
   display: flex;
   justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  font-size: 0.88rem;
+}
+
+.footer-github {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.84rem;
+  color: var(--text-muted);
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+.footer-github:hover {
+  color: var(--text-primary);
+}
+
+.footer-credit {
+  color: var(--text-muted);
+  font-size: 0.86rem;
 }
 
 a.typst {
-  color: #888;
+  color: var(--text-secondary);
+  text-decoration: none;
+  transition: color 0.15s ease;
 }
 
 a.typst:hover {
-  color: #cbcbcb;
+  color: var(--text-primary);
 }
 
-hr {
-  border: none;
-  height: 1px;
-  background-color: #222222;
-  margin: 2rem 0;
+@media screen and (max-width: 600px) {
+  main {
+    padding: 2.75rem 1.2rem 2.5rem;
+  }
+
+  .post-top {
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .date {
+    order: -1;
+    font-size: 0.78rem;
+  }
+
+  footer .contain {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.7rem;
+  }
 }

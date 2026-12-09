@@ -1,4 +1,22 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta property="og:title" content="100 Boxes"><meta property="og:description" content><meta property="description" content><meta property="og:type" content="article"><meta property="og:site_name" content="Dipam's Notebook"><title>100 Boxes | Dipam's Notebook</title><link rel="stylesheet" href="style-post.css"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Azeret+Mono:ital,wght@0,100..900;1,100..900&amp;family=Open+Sans:wght@300..700&amp;family=Source+Code+Pro:ital,wght@0,200..900;1,200..900&amp;display=swap" rel="stylesheet"><style>/* Alignment */
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Overcomplicating simple probability results by using conditional probabilities and the total probability theorem." />
+    <meta property="og:title" content="100 Boxes" />
+    <meta property="og:description" content="Overcomplicating simple probability results by using conditional probabilities and the total probability theorem." />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Dipam's Notebook" />
+    <title>100 Boxes | Dipam's Notebook</title>
+    <link rel="stylesheet" href="style-post.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,400..700;1,400..600&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <style>/* Alignment */
 mtable.right-align mtd,
 mtable mtd.right-align,
 mtable.left-align mtd.right-align,
@@ -72,529 +90,36 @@ mover[accent="true" i] > :not(:first-child) {
   math-depth: inherit;
   math-style: inherit;
   math-shift: inherit;
-}</style></head><body><main class="container"><div class="declare"><a href="../">Dipam’s Notebook</a></div><div class="content"><h1>100 Boxes</h1><div class="date">February 19, 2024</div><style>@layer components {
-  .expressive-code {
-    position: relative;
-    font-family: var(
-      --ec-uiFontFamily,
-      ui-sans-serif,
-      system-ui,
-      -apple-system,
-      BlinkMacSystemFont,
-      "Segoe UI",
-      sans-serif
-    );
-    font-size: var(--ec-uiFontSize, 0.9rem);
-    font-weight: var(--ec-uiFontWeight, 400);
-    line-height: var(--ec-uiLineHeight, 1.65);
-    text-size-adjust: none;
-    -webkit-text-size-adjust: none;
-  }
+}</style>
+  </head>
+  <body>
+    <main class="container">
+      <nav class="declare" aria-label="Site navigation">
+        <a href="../" class="back-link">← Dipam's Notebook</a>
+        
+      </nav>
 
-  .expressive-code *:not(:is(svg, svg *)) {
-    box-sizing: border-box;
-  }
+      <article class="content">
+        <header class="post-header">
+          <h1>100 Boxes</h1>
+          <time class="date" datetime="2024-02-19">February 19, 2024</time>
+        </header>
+        <div class="callout">A man have been given a random number from 1-100 and then sent to a room having 100 boxes containing a random number. He can check maximum of 50 boxes to find his number. What is the probability that he will find his number?</div><p><em>Intuitively, the answer to this question is <math><mfrac><mn>1</mn><mn>2</mn></mfrac></math>, this article tries to mathematically arrive to the answer by using Conditional Probabilities and the Total Probability Theorem. [Disclaimer: This is a very overcomplicated way to arrive to the result.]</em></p><p><strong>Solution</strong></p><p>Here, there exist two random elements - selection of number, and arrangement of boxes in the room - making it difficult to perform a probability calculation. Let us fix one of them for now. Say, his randomly chosen number is <math><mi>𝑁</mi><mo>=</mo><mn>10</mn></math>.</p><p>Now, let us assume that the boxes are arranged randomly, and he checks them in order of their positioning. So he checks the first box, then the second, then the third, and so on.</p><p>Let <math><msub><mi>𝐴</mi><mi>𝑛</mi></msub></math> denote the event that he finds his number (10) in the <math><msup><mi>𝑛</mi><mtext>th</mtext></msup></math> box.</p><p>Before he opens any box, he has no knowledge of any number, so the probabilities are:</p><math display="block"><mi>𝑃</mi><mrow><mo>(</mo><msub><mi>𝐴</mi><mn>1</mn></msub><mo>)</mo></mrow><mo>=</mo><mfrac><mn>1</mn><mn>100</mn></mfrac><mo>,</mo><mi>𝑃</mi><mrow><mo>(</mo><msub><mi>𝐴</mi><mn>2</mn></msub><mo>)</mo></mrow><mo>=</mo><mfrac><mn>1</mn><mn>100</mn></mfrac><mo>,</mo><mi>𝑃</mi><mrow><mo>(</mo><msub><mi>𝐴</mi><mn>3</mn></msub><mo>)</mo></mrow><mo>=</mo><mfrac><mn>1</mn><mn>100</mn></mfrac><mo>,</mo><mi>…</mi><mo>,</mo><mi>𝑃</mi><mrow><mo>(</mo><msub><mi>𝐴</mi><mn>100</mn></msub><mo>)</mo></mrow><mo>=</mo><mfrac><mn>1</mn><mn>100</mn></mfrac></math><p>Once he has opened box 1, he suddenly has gained new information, which is the number in box 1. There are two cases:</p><p><strong>Case 1:</strong> He has found his number (Success), <math><msub><mi>𝐴</mi><mn>1</mn></msub></math>: Now the probabilities will become:</p><math display="block"><mi>𝑃</mi><mrow><mo>(</mo><mfrac><msub><mi>𝐴</mi><mn>1</mn></msub><msub><mi>𝐴</mi><mn>1</mn></msub></mfrac><mo>)</mo></mrow><mo>=</mo><mfrac><mn>100</mn><mn>100</mn></mfrac><mo>,</mo><mi>𝑃</mi><mrow><mo>(</mo><mfrac><msub><mi>𝐴</mi><mn>2</mn></msub><msub><mi>𝐴</mi><mn>1</mn></msub></mfrac><mo>)</mo></mrow><mo>=</mo><mn>0</mn><mo>,</mo><mi>𝑃</mi><mrow><mo>(</mo><mfrac><msub><mi>𝐴</mi><mn>3</mn></msub><msub><mi>𝐴</mi><mn>1</mn></msub></mfrac><mo>)</mo></mrow><mo>=</mo><mn>0</mn><mo>,</mo><mi>…</mi><mo>,</mo><mi>𝑃</mi><mrow><mo>(</mo><mfrac><msub><mi>𝐴</mi><mn>100</mn></msub><msub><mi>𝐴</mi><mn>1</mn></msub></mfrac><mo>)</mo></mrow><mo>=</mo><mn>0</mn></math><p><strong>Case 2:</strong> He has not found his number, <math><msubsup><mi>𝐴</mi><mn>1</mn><mo>′</mo></msubsup></math>: Now the probabilities will become:</p><math display="block"><mi>𝑃</mi><mrow><mo>(</mo><mfrac><msub><mi>𝐴</mi><mn>1</mn></msub><msubsup><mi>𝐴</mi><mn>1</mn><mo>′</mo></msubsup></mfrac><mo>)</mo></mrow><mo>=</mo><mn>0</mn><mo>,</mo><mi>𝑃</mi><mrow><mo>(</mo><mfrac><msub><mi>𝐴</mi><mn>2</mn></msub><msubsup><mi>𝐴</mi><mn>1</mn><mo>′</mo></msubsup></mfrac><mo>)</mo></mrow><mo>=</mo><mfrac><mn>1</mn><mn>99</mn></mfrac><mo>,</mo><mi>𝑃</mi><mrow><mo>(</mo><mfrac><msub><mi>𝐴</mi><mn>3</mn></msub><msubsup><mi>𝐴</mi><mn>1</mn><mo>′</mo></msubsup></mfrac><mo>)</mo></mrow><mo>=</mo><mfrac><mn>1</mn><mn>99</mn></mfrac><mo>,</mo><mi>…</mi><mo>,</mo><mi>𝑃</mi><mrow><mo>(</mo><mfrac><msub><mi>𝐴</mi><mn>100</mn></msub><msubsup><mi>𝐴</mi><mn>1</mn><mo>′</mo></msubsup></mfrac><mo>)</mo></mrow><mo>=</mo><mfrac><mn>1</mn><mn>99</mn></mfrac></math><p>(He will equally distribute the probabilty in all the remaining boxes)</p><p>So clearly, the probability values <math><msub><mi>𝐴</mi><mi>𝑛</mi></msub></math> are not static but instead dynamic, i.e. they change as per information gained by the player. These are denoted as conditional probabilities. (Incidentally, this concept is key to understanding many famous probability “paradoxes”, like the Monty Hall Problem for example.)</p><p>So, to find the overall probability <math><msub><mi>𝐴</mi><mn>2</mn></msub></math>, we can use the Total Probability theoremn:</p><math display="block"><mtable class="multiline-equation aligned"><mtr><mtd><mi>𝑃</mi><mrow><mo>(</mo><msub><mi>𝐴</mi><mn>2</mn></msub><mo>)</mo></mrow></mtd><mtd><mo form="infix">=</mo><mi>𝑃</mi><mrow><mo>(</mo><mrow><msub><mi>𝐴</mi><mn>1</mn></msub><mo>∩</mo><msub><mi>𝐴</mi><mn>2</mn></msub></mrow><mo>)</mo></mrow><mo>+</mo><mi>𝑃</mi><mrow><mo>(</mo><mrow><msubsup><mi>𝐴</mi><mn>1</mn><mo>′</mo></msubsup><mo>∩</mo><msub><mi>𝐴</mi><mn>2</mn></msub></mrow><mo>)</mo></mrow></mtd></mtr><mtr><mtd></mtd><mtd><mo form="infix">=</mo><mi>𝑃</mi><mrow><mo>(</mo><msub><mi>𝐴</mi><mn>1</mn></msub><mo>)</mo></mrow><mi>𝑃</mi><mrow><mo>(</mo><mfrac><msub><mi>𝐴</mi><mn>2</mn></msub><msub><mi>𝐴</mi><mn>1</mn></msub></mfrac><mo>)</mo></mrow><mo>+</mo><mi>𝑃</mi><mrow><mo>(</mo><msubsup><mi>𝐴</mi><mn>1</mn><mo>′</mo></msubsup><mo>)</mo></mrow><mi>𝑃</mi><mrow><mo>(</mo><mfrac><msub><mi>𝐴</mi><mn>2</mn></msub><msubsup><mi>𝐴</mi><mn>1</mn><mo>′</mo></msubsup></mfrac><mo>)</mo></mrow></mtd></mtr><mtr><mtd></mtd><mtd><mo form="infix">=</mo><mfrac><mn>1</mn><mn>100</mn></mfrac><mo lspace="0.2222222222222222em" rspace="0.2222222222222222em">⋅</mo><mn>0</mn><mo>+</mo><mfrac><mn>99</mn><mn>100</mn></mfrac><mo lspace="0.2222222222222222em" rspace="0.2222222222222222em">⋅</mo><mfrac><mn>1</mn><mn>99</mn></mfrac></mtd></mtr><mtr><mtd></mtd><mtd><mo form="infix">=</mo><mfrac><mn>1</mn><mn>100</mn></mfrac></mtd></mtr></mtable></math><p>Similarly, for <math><msub><mi>𝐴</mi><mn>3</mn></msub></math> we can write</p><math display="block"><mtable class="multiline-equation aligned"><mtr><mtd><mi>𝑃</mi><mrow><mo>(</mo><msub><mi>𝐴</mi><mn>3</mn></msub><mo>)</mo></mrow></mtd><mtd><mo>=</mo></mtd><mtd></mtd><mtd><mi>𝑃</mi><mrow><mo>(</mo><mrow><msub><mi>𝐴</mi><mn>2</mn></msub><mo>∩</mo><msub><mi>𝐴</mi><mn>3</mn></msub></mrow><mo>)</mo></mrow><mo>+</mo><mi>𝑃</mi><mrow><mo>(</mo><mrow><msubsup><mi>𝐴</mi><mn>2</mn><mo>′</mo></msubsup><mo>∩</mo><msub><mi>𝐴</mi><mn>3</mn></msub></mrow><mo>)</mo></mrow></mtd></mtr><mtr><mtd></mtd><mtd><mo>=</mo></mtd><mtd></mtd><mtd><mi>𝑃</mi><mrow><mo>(</mo><mrow><msub><mi>𝐴</mi><mn>1</mn></msub><mo>∩</mo><msub><mi>𝐴</mi><mn>2</mn></msub><mo>∩</mo><msub><mi>𝐴</mi><mn>3</mn></msub></mrow><mo>)</mo></mrow><mo>+</mo><mi>𝑃</mi><mrow><mo>(</mo><mrow><msubsup><mi>𝐴</mi><mn>1</mn><mo>′</mo></msubsup><mo>∩</mo><msub><mi>𝐴</mi><mn>2</mn></msub><mo>∩</mo><msub><mi>𝐴</mi><mn>3</mn></msub></mrow><mo>)</mo></mrow><mo>+</mo><mi>𝑃</mi><mrow><mo>(</mo><mrow><msub><mi>𝐴</mi><mn>1</mn></msub><mo>∩</mo><msubsup><mi>𝐴</mi><mn>2</mn><mo>′</mo></msubsup><mo>∩</mo><msub><mi>𝐴</mi><mn>3</mn></msub></mrow><mo>)</mo></mrow><mo form="infix" rspace="0em">+</mo></mtd></mtr><mtr><mtd></mtd><mtd></mtd><mtd></mtd><mtd><mi>𝑃</mi><mrow><mo>(</mo><mrow><msubsup><mi>𝐴</mi><mn>1</mn><mo>′</mo></msubsup><mo>∩</mo><msubsup><mi>𝐴</mi><mn>2</mn><mo>′</mo></msubsup><mo>∩</mo><msub><mi>𝐴</mi><mn>3</mn></msub></mrow><mo>)</mo></mrow></mtd></mtr></mtable></math><p>These are all the possibilities of <math><msub><mi>𝐴</mi><mn>1</mn></msub></math> and <math><msub><mi>𝐴</mi><mn>2</mn></msub></math>, which might have occured before opening the third box. But, we can clearly see, just like the above case, here the first three terms will become 0. This is because all <math><msub><mi>𝐴</mi><mi>𝑛</mi></msub></math> are disjoint events, and hence they cannot occur simultaneously. So any event of the type <math><msub><mi>𝐴</mi><mi>𝑖</mi></msub><mo>∩</mo><msub><mi>𝐴</mi><mi>𝑗</mi></msub></math> will obviously become an impossible event.</p><p>So, we can simplify to:</p><math display="block"><mtable class="multiline-equation aligned"><mtr><mtd><mi>𝑃</mi><mrow><mo>(</mo><msub><mi>𝐴</mi><mn>1</mn></msub><mo>)</mo></mrow></mtd><mtd><mo form="infix">=</mo><mi>𝑃</mi><mrow><mo>(</mo><msub><mi>𝐴</mi><mn>1</mn></msub><mo>)</mo></mrow></mtd><mtd></mtd><mtd><mo form="infix">=</mo><mi>𝑃</mi><mrow><mo>(</mo><msub><mi>𝐴</mi><mn>1</mn></msub><mo>)</mo></mrow></mtd><mtd></mtd><mtd><mo form="infix">=</mo><mfrac><mn>1</mn><mn>100</mn></mfrac></mtd></mtr><mtr><mtd><mi>𝑃</mi><mrow><mo>(</mo><msub><mi>𝐴</mi><mn>2</mn></msub><mo>)</mo></mrow></mtd><mtd><mo form="infix">=</mo><mi>𝑃</mi><mrow><mo>(</mo><mrow><msubsup><mi>𝐴</mi><mn>1</mn><mo>′</mo></msubsup><mo>∩</mo><msub><mi>𝐴</mi><mn>2</mn></msub></mrow><mo>)</mo></mrow></mtd><mtd></mtd><mtd><mo form="infix">=</mo><mi>𝑃</mi><mrow><mo>(</mo><msubsup><mi>𝐴</mi><mn>1</mn><mo>′</mo></msubsup><mo>)</mo></mrow><mi>𝑃</mi><mrow><mo>(</mo><mfrac><msub><mi>𝐴</mi><mn>2</mn></msub><msubsup><mi>𝐴</mi><mn>1</mn><mo>′</mo></msubsup></mfrac><mo>)</mo></mrow></mtd><mtd></mtd><mtd><mo form="infix">=</mo><mfrac><mn>99</mn><mn>100</mn></mfrac><mo lspace="0.2222222222222222em" rspace="0.2222222222222222em">⋅</mo><mfrac><mn>1</mn><mn>99</mn></mfrac></mtd></mtr><mtr><mtd><mi>𝑃</mi><mrow><mo>(</mo><msub><mi>𝐴</mi><mn>3</mn></msub><mo>)</mo></mrow></mtd><mtd><mo form="infix">=</mo><mi>𝑃</mi><mrow><mo>(</mo><mrow><msubsup><mi>𝐴</mi><mn>1</mn><mo>′</mo></msubsup><mo>∩</mo><msubsup><mi>𝐴</mi><mn>2</mn><mo>′</mo></msubsup><mo>∩</mo><msub><mi>𝐴</mi><mn>3</mn></msub></mrow><mo>)</mo></mrow></mtd><mtd></mtd><mtd><mo form="infix">=</mo><mi>𝑃</mi><mrow><mo>(</mo><msubsup><mi>𝐴</mi><mn>1</mn><mo>′</mo></msubsup><mo>)</mo></mrow><mi>𝑃</mi><mrow><mo>(</mo><mfrac><msubsup><mi>𝐴</mi><mn>2</mn><mo>′</mo></msubsup><msubsup><mi>𝐴</mi><mn>1</mn><mo>′</mo></msubsup></mfrac><mo>)</mo></mrow><mi>𝑃</mi><mrow><mo>(</mo><mfrac><msub><mi>𝐴</mi><mn>3</mn></msub><mrow><msubsup><mi>𝐴</mi><mn>1</mn><mo>′</mo></msubsup><mo>∩</mo><msubsup><mi>𝐴</mi><mn>2</mn><mo>′</mo></msubsup></mrow></mfrac><mo>)</mo></mrow></mtd><mtd></mtd><mtd><mo form="infix">=</mo><mfrac><mn>99</mn><mn>100</mn></mfrac><mo lspace="0.2222222222222222em" rspace="0.2222222222222222em">⋅</mo><mfrac><mn>98</mn><mn>99</mn></mfrac><mo lspace="0.2222222222222222em" rspace="0.2222222222222222em">⋅</mo><mfrac><mn>1</mn><mn>98</mn></mfrac></mtd></mtr><mtr><mtd><mi>𝑃</mi><mrow><mo>(</mo><msub><mi>𝐴</mi><mn>4</mn></msub><mo>)</mo></mrow></mtd><mtd><mo form="infix">=</mo><mi>𝑃</mi><mrow><mo>(</mo><mrow><msubsup><mi>𝐴</mi><mn>1</mn><mo>′</mo></msubsup><mo>∩</mo><msubsup><mi>𝐴</mi><mn>2</mn><mo>′</mo></msubsup><mo>∩</mo><msubsup><mi>𝐴</mi><mn>3</mn><mo>′</mo></msubsup><mo>∩</mo><msub><mi>𝐴</mi><mn>4</mn></msub></mrow><mo>)</mo></mrow></mtd><mtd></mtd><mtd><mo form="infix">=</mo><mi>𝑃</mi><mrow><mo>(</mo><msubsup><mi>𝐴</mi><mn>1</mn><mo>′</mo></msubsup><mo>)</mo></mrow><mi>𝑃</mi><mrow><mo>(</mo><mfrac><msubsup><mi>𝐴</mi><mn>2</mn><mo>′</mo></msubsup><msubsup><mi>𝐴</mi><mn>1</mn><mo>′</mo></msubsup></mfrac><mo>)</mo></mrow><mi>…</mi><mi>𝑃</mi><mrow><mo>(</mo><mfrac><msub><mi>𝐴</mi><mn>4</mn></msub><mrow><msubsup><mi>𝐴</mi><mn>1</mn><mo>′</mo></msubsup><mo>∩</mo><msubsup><mi>𝐴</mi><mn>2</mn><mo>′</mo></msubsup><mo>∩</mo><msubsup><mi>𝐴</mi><mn>3</mn><mo>′</mo></msubsup></mrow></mfrac><mo>)</mo></mrow></mtd><mtd></mtd><mtd><mo form="infix">=</mo><mfrac><mn>99</mn><mn>100</mn></mfrac><mo lspace="0.2222222222222222em" rspace="0.2222222222222222em">⋅</mo><mfrac><mn>98</mn><mn>99</mn></mfrac><mo lspace="0.2222222222222222em" rspace="0.2222222222222222em">⋅</mo><mfrac><mn>97</mn><mn>98</mn></mfrac><mo lspace="0.2222222222222222em" rspace="0.2222222222222222em">⋅</mo><mfrac><mn>1</mn><mn>97</mn></mfrac></mtd></mtr></mtable></math><p>Following the pattern, we can say that <math><msub><mi>𝐴</mi><mi>𝑛</mi></msub><mo>=</mo><mfrac><mn>1</mn><mn>100</mn></mfrac></math>, for every <math><mi>𝑛</mi></math>. (We could’ve directly stated this without doing any calculations, that it is equally likely that he finds his number in any of the boxes, because the order of arrangement is random.)</p><p>Now, this result is obviously not specific for <math><mi>𝑁</mi><mo>=</mo><mn>10</mn></math>, it is true for any <math><mi>𝑁</mi></math>, and all <math><mi>𝑁</mi></math> are equally likely to be picked. So, the final result we will get, is that <math><msub><mi>𝐴</mi><mi>𝑛</mi></msub><mo>=</mo><mfrac><mn>1</mn><mn>100</mn></mfrac></math>, meaning each <math><msub><mi>𝐴</mi><mi>𝑛</mi></msub></math> is equally likely.</p><p>Now since <math><msub><mi>𝐴</mi><mn>1</mn></msub><mo>,</mo><msub><mi>𝐴</mi><mn>2</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>𝐴</mi><mn>50</mn></msub></math> is mutually exclusive, we can write:</p><math display="block"><mtable class="multiline-equation aligned"><mtr><mtd><mi>𝑃</mi><mrow><mo>(</mo><mtext>Success</mtext><mo>)</mo></mrow><mo>=</mo><mfrac><mtext>Favourable</mtext><mtext>Total</mtext></mfrac></mtd><mtd><mo form="infix">=</mo><mfrac><mrow><mi>𝑃</mi><mrow><mo>(</mo><mrow><msub><mi>𝐴</mi><mn>1</mn></msub><mo>∪</mo><msub><mi>𝐴</mi><mn>2</mn></msub><mo>∪</mo><msub><mi>𝐴</mi><mn>3</mn></msub><mo>∪</mo><msub><mi>𝐴</mi><mn>4</mn></msub><mo>∪</mo><mi>…</mi><mo>∪</mo><msub><mi>𝐴</mi><mn>50</mn></msub></mrow><mo>)</mo></mrow></mrow><mn>1</mn></mfrac></mtd></mtr><mtr><mtd></mtd><mtd><mo form="infix">=</mo><mn>50</mn><mo lspace="0.2222222222222222em" rspace="0.2222222222222222em">×</mo><mfrac><mn>1</mn><mn>100</mn></mfrac><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac></mtd></mtr></mtable></math>
+      </article>
+    </main>
 
-  .expressive-code::selection {
-    background: var(--ec-uiSelBg, var(--ec-codeBg, #0d1117));
-    color: var(--ec-uiSelFg, currentColor);
-  }
-
-  .expressive-code pre {
-    display: flex;
-    margin: 0;
-    padding: 0;
-    border: var(--ec-borderWd, 1.5px) solid
-      var(--ec-borderCol, rgba(148, 163, 184, 0.25));
-    border-radius: calc(
-      var(--ec-borderRad, 0.3rem) + var(--ec-borderWd, 1.5px)
-    );
-    background: var(--ec-codeBg, #0d1117);
-    color: var(--ec-codeFg, #c9d1d9);
-    overflow-x: auto;
-    position: relative;
-    z-index: 1;
-    container-type: inline-size;
-  }
-
-  .expressive-code pre:focus-visible {
-    outline: 3px solid var(--ec-focusBorder, #3b82f6);
-    outline-offset: -3px;
-  }
-
-  .expressive-code pre > code {
-    all: unset;
-    display: block;
-    flex: 1 0 100%;
-    padding: var(--ec-codePadBlk, 0.5rem) 0;
-    color: var(--ec-codeFg, #c9d1d9);
-    font-family: var(
-      --ec-codeFontFamily,
-      ui-monospace,
-      SFMono-Regular,
-      Menlo,
-      Monaco,
-      Consolas,
-      "Liberation Mono",
-      "Courier New",
-      monospace
-    );
-    font-size: var(--ec-codeFontSize, 0.85rem);
-    font-weight: var(--ec-codeFontWeight, 400);
-    line-height: var(--ec-codeLineHeight, 1.35);
-  }
-
-  .expressive-code pre > code::selection {
-    background: var(--ec-codeSelBg, rgba(56, 189, 248, 0.35));
-    color: inherit;
-  }
-
-  .expressive-code pre.wrap .ec-line .code {
-    white-space: pre-wrap;
-    overflow-wrap: break-word;
-    min-width: min(20ch, var(--ecMaxLine, 20ch));
-  }
-
-  /* When lines are allowed to wrap, the absolute overlay can overlap
-     wrapped text. Disable the overlay in wrap mode and rely on per-slot
-     borders for guides (these are handled by .indent-slot). */
-  .expressive-code pre.wrap .ec-line .code .indent-overlay {
-    display: none;
-  }
-
-  .expressive-code pre.wrap .ec-line .code::before {
-    content: "";
-    position: absolute;
-    left: 0;
-    top: 0;
-    /* use the code line-height times the element font-size to match one line */
-    height: calc(var(--ec-codeLineHeight, 1.65) * 1em);
-    width: max(0px, calc(var(--ecIndent, 0) - 2px));
-    pointer-events: none;
-    background-image: repeating-linear-gradient(
-      to right,
-      transparent 0,
-      transparent calc(var(--ec-indentStep, 4ch) - 1px),
-      var(--ec-indentGuideCol, rgba(148, 163, 184, 0.35))
-        calc(var(--ec-indentStep, 4ch) - 1px),
-      var(--ec-indentGuideCol, rgba(148, 163, 184, 0.35))
-        var(--ec-indentStep, 4ch)
-    );
-    background-repeat: no-repeat;
-    background-size: 100% 100%;
-    mix-blend-mode: multiply;
-    opacity: 0.85;
-    z-index: 0;
-  }
-
-  .expressive-code pre.wrap .ec-line .code span.indent {
-    white-space: pre;
-  }
-
-  .expressive-code .ec-line .code .indent {
-    display: inline-flex;
-    white-space: pre;
-  }
-
-  .expressive-code .ec-line .code .indent-slot {
-    display: inline-flex;
-    white-space: pre;
-    position: relative;
-  }
-
-  .expressive-code.has-indent-guides .ec-line .code .indent-slot {
-    border-inline-end: 1px solid
-      var(--ec-indentGuideCol, rgba(148, 163, 184, 0.35));
-  }
-
-  .expressive-code.has-indent-guides
-    .ec-line
-    .code
-    .indent-slot.indent-slot-partial {
-    border-inline-end: none;
-  }
-
-  .expressive-code pre::-webkit-scrollbar,
-  .expressive-code pre::-webkit-scrollbar-track {
-    background-color: inherit;
-    border-radius: calc(
-      var(--ec-borderRad, 0.3rem) + var(--ec-borderWd, 1.5px)
-    );
-    border-top-left-radius: 0;
-    border-top-right-radius: 0;
-  }
-
-  .expressive-code pre::-webkit-scrollbar-thumb {
-    background-color: var(--ec-scrollbarThumbCol, rgba(148, 163, 184, 0.4));
-    border: 4px solid transparent;
-    background-clip: content-box;
-    border-radius: 10px;
-  }
-
-  .expressive-code pre::-webkit-scrollbar-thumb:hover {
-    background-color: var(
-      --ec-scrollbarThumbHoverCol,
-      rgba(148, 163, 184, 0.55)
-    );
-  }
-
-  .expressive-code .code-lang {
-    position: absolute;
-    top: 0.25rem;
-    right: 0.6rem;
-    padding: 0;
-    display: inline-flex;
-    align-items: baseline;
-    gap: 0.25rem;
-    background: none;
-    color: var(--ec-langFg, var(--ec-codeFg, currentColor));
-    font-size: 0.68em;
-    pointer-events: none;
-    opacity: 0.6;
-    transition: opacity 160ms ease, color 160ms ease;
-    z-index: 2;
-  }
-
-  .expressive-code:focus-within .code-lang,
-  .expressive-code:hover .code-lang {
-    opacity: 1;
-    color: var(--ec-langFg, var(--ec-codeFg, currentColor));
-  }
-
-  .expressive-code .copy-button {
-    position: absolute;
-    top: 0.6rem;
-    right: 0.6rem;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 2.3rem;
-    height: 2.3rem;
-    border-radius: 0.45rem;
-    border: 1px solid rgba(148, 163, 184, 0.28);
-    background-color: var(--ec-copyBg, rgba(15, 23, 42, 0.04));
-    color: var(--ec-copyFg, rgba(15, 23, 42, 0.7));
-    cursor: pointer;
-    opacity: 0;
-    pointer-events: auto;
-    transition: opacity 160ms ease, transform 160ms ease,
-      background-color 140ms ease, color 140ms ease;
-    transform: translateY(-0.3rem);
-    background-image: url("data:image/svg+xml,%3Csvg xmlns%3D%27http://www.w3.org/2000/svg%27 viewBox%3D%270 0 24 24%27 fill%3D%27none%27 stroke%3D%27currentColor%27 stroke-width%3D%271.75%27 stroke-linecap%3D%27round%27 stroke-linejoin%3D%27round%27%3E%3Cpath d%3D%27M3 19a2 2 0 0 1-1-2V3a2 2 0 0 1 1-1h13a2 2 0 0 1 2 1%27/%3E%3Crect x%3D%276%27 y%3D%275%27 width%3D%2716%27 height%3D%2718%27 rx%3D%271.6%27 ry%3D%271.6%27/%3E%3C/svg%3E");
-    background-repeat: no-repeat;
-    background-position: center;
-    background-size: 60%;
-    z-index: 3;
-  }
-
-  .expressive-code .copy-button:is(:hover, :focus-visible, :active) {
-    opacity: 1;
-    transform: translateY(0);
-  }
-
-  .expressive-code .copy-button:focus-visible {
-    outline: 2px solid rgba(148, 163, 184, 0.55);
-    outline-offset: 2px;
-    background-color: var(--ec-copyBgFocus, rgba(15, 23, 42, 0.16));
-    color: var(--ec-copyFgFocus, rgba(15, 23, 42, 1));
-  }
-
-  .expressive-code .copy-button::before {
-    content: "";
-    width: 100%;
-    height: 100%;
-    border-radius: inherit;
-    background: transparent;
-    border: none;
-    pointer-events: none;
-  }
-
-  .expressive-code .copy-button::after {
-    content: none;
-    pointer-events: none;
-  }
-
-  .expressive-code .copy-button .copy-label,
-  .expressive-code .copy-button .copy-feedback {
-    display: none;
-  }
-
-  .expressive-code .copy-button:hover {
-    background-color: var(--ec-copyBgHover, rgba(15, 23, 42, 0.12));
-    color: var(--ec-copyFgHover, rgba(15, 23, 42, 0.9));
-  }
-
-  .expressive-code .copy-button span[aria-hidden="true"] {
-    font-family: var(--ec-uiFontFamily, inherit);
-  }
-
-  .expressive-code .ec-header,
-  .expressive-code .ec-footer {
-    display: block;
-    padding: 0.35rem var(--ec-codePadInl, 1.35rem);
-    color: var(--ec-uiFg, currentColor);
-  }
-
-  .expressive-code .ec-header.ec-ext,
-  .expressive-code .ec-footer.ec-ext {
-    padding: 0.25rem var(--ec-codePadInl, 1.35rem);
-  }
-
-  .expressive-code .ec-line {
-    direction: ltr;
-    unicode-bidi: isolate;
-    display: grid;
-    grid-template-areas: "gutter code";
-    grid-template-columns: auto 1fr;
-    column-gap: var(--ec-gutterGap, 0.25rem);
-    position: relative;
-    --lineBg: var(--ec-codeBg, #0d1117);
-    background: var(--lineBg);
-  }
-
-  .expressive-code:not(.has-gutter) .ec-line {
-    grid-template-columns: 1fr;
-  }
-
-  .expressive-code:not(.has-gutter) .ec-line .code {
-    padding-inline: var(--ec-codePadInl, 1.35rem);
-  }
-
-  .expressive-code .ec-line .gutter {
-    grid-area: gutter;
-    color: var(--ec-gtrFg, rgba(148, 163, 184, 0.8));
-    position: sticky;
-    left: 0;
-    z-index: 2;
-    background: var(--lineBg, var(--ec-gutterBg, var(--ec-codeBg, #0d1117)));
-    box-shadow: 1px 0 0 var(--ec-gtrBrdCol, rgba(148, 163, 184, 0.2));
-  }
-
-  .expressive-code .ec-line .gutter > * {
-    pointer-events: none;
-    user-select: none;
-    -webkit-user-select: none;
-  }
-
-  .expressive-code .ec-line .gutter ~ .code {
-    --ecLineBrdCol: var(--ec-gtrBrdCol, rgba(148, 163, 184, 0.2));
-  }
-
-  .expressive-code .ec-line.highlight .gutter {
-    color: var(--ec-gtrHighlightFg, rgba(226, 232, 240, 0.95));
-  }
-
-  .expressive-code .ec-line .gutter .ln {
-    display: inline-flex;
-    justify-content: flex-end;
-    align-items: flex-start;
-    box-sizing: content-box;
-    min-width: var(--lnWidth, 2ch);
-    padding-inline-start: var(--ec-gutterPadLeft, 0.5rem);
-    padding-inline-end: var(--ec-codePadInl, 1.35rem);
-    font-size: var(--ec-codeFontSize, 0.85rem);
-    font-variant-numeric: tabular-nums;
-    color: inherit;
-  }
-
-  .expressive-code .ec-line .gutter .ln > span + span {
-    margin-inline-start: 0.25em;
-  }
-
-  .expressive-code .ec-line .code {
-    position: relative;
-    z-index: 1;
-  }
-
-  .expressive-code .ec-line .code .indent-overlay {
-    display: none;
-  }
-
-  .expressive-code.has-indent-guides .ec-line .code .indent-overlay {
-    position: absolute;
-    inset: 0 auto 0 0;
-    display: block;
-    /* Shrink overlay by 1px to avoid drawing a vertical guide at the very end of
-       the inline area (prevents an extra line appearing at each row end).
-       Use max(...) to avoid negative values when --ecIndent is small. */
-    width: max(0px, calc(var(--ecIndent, 0) - 2px));
-    pointer-events: none;
-    background-image: repeating-linear-gradient(
-      to right,
-      transparent 0,
-      transparent calc(var(--ec-indentStep, 4ch) - 1px),
-      var(--ec-indentGuideCol, rgba(148, 163, 184, 0.35))
-        calc(var(--ec-indentStep, 4ch) - 1px),
-      var(--ec-indentGuideCol, rgba(148, 163, 184, 0.35))
-        var(--ec-indentStep, 4ch)
-    );
-    background-repeat: no-repeat;
-    background-size: 100% 100%;
-    mix-blend-mode: multiply;
-    opacity: 0.85;
-    z-index: 0;
-  }
-  .expressive-code .ec-comment {
-    grid-column: 1 / -1;
-    padding: 0.55rem calc(var(--ec-codePadInl, 1.35rem) + 0.25rem);
-    font-size: 0.85em;
-    background: var(--ec-commentBg, rgba(56, 189, 248, 0.18));
-    color: var(--ec-commentFg, currentColor);
-    box-shadow: inset 0 1px 0 rgba(15, 23, 42, 0.08),
-      inset 0 -1px 0 rgba(15, 23, 42, 0.06);
-    position: sticky;
-    left: 0;
-    z-index: 2;
-    width: 100cqw;
-    box-sizing: border-box;
-  }
-
-  .expressive-code .sr-only {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    padding: 0;
-    margin: -1px;
-    overflow: hidden;
-    clip: rect(0, 0, 0, 0);
-    white-space: nowrap;
-    border-width: 0;
-  }
-
-  code.expressive-code-inline {
-    display: inline-block;
-    padding: 0 var(--ec-inlinePadInl, 0.4rem);
-    border-radius: calc(var(--ec-borderRad, 0.3rem) / 1.2);
-    background: var(--ec-inlineBg, rgba(148, 163, 184, 0.2));
-    color: var(--ec-inlineFg, inherit);
-    font-family: var(
-      --ec-codeFontFamily,
-      ui-monospace,
-      SFMono-Regular,
-      Menlo,
-      Monaco,
-      Consolas,
-      "Liberation Mono",
-      "Courier New",
-      monospace
-    );
-    font-size: 0.95em;
-    line-height: 1.2;
-    white-space: pre;
-  }
-}
-</style><script>const CODE_BLOCK_SELECTOR = ".expressive-code";
-const COPY_BUTTON_SELECTOR = ".copy-button";
-
-const selectCodeBlocks = () =>
-  Array.from(document.querySelectorAll(CODE_BLOCK_SELECTOR));
-
-const extractCodeText = (codeBlock) =>
-  Array.from(codeBlock.querySelectorAll(".ec-line .code"))
-    .map((line) => {
-      const indent = line.dataset.indent ?? "";
-      const content = line.textContent
-        .replace(/\u00a0/g, " ")
-        .replace(/\u200b/gi, "");
-      return indent + content;
-    })
-    .join("\n");
-
-const fallbackCopy = (text) => {
-  const textarea = document.createElement("textarea");
-  textarea.value = text;
-  textarea.setAttribute("readonly", "true");
-  textarea.style.position = "absolute";
-  textarea.style.left = "-9999px";
-  document.body.appendChild(textarea);
-  textarea.select();
-  /** @type {any} */ (document).execCommand("copy");
-  document.body.removeChild(textarea);
-};
-
-const setStateWithTimeout = (button, state, delay = 1600) => {
-  button.dataset.state = state;
-  if (state === "copied") {
-    setTimeout(() => {
-      if (button.dataset.state === "copied") {
-        button.dataset.state = "idle";
-      }
-    }, delay);
-  }
-};
-
-const bindCopyButton = (codeBlock) => {
-  if (!codeBlock || codeBlock.dataset.copyBound === "true") return;
-
-  const copyButton = codeBlock.querySelector(COPY_BUTTON_SELECTOR);
-  if (!copyButton) return;
-
-  codeBlock.dataset.copyBound = "true";
-
-  const copyHandler = async () => {
-    const code = extractCodeText(codeBlock);
-
-    try {
-      if (navigator.clipboard?.writeText) {
-        await navigator.clipboard.writeText(code);
-      } else {
-        fallbackCopy(code);
-      }
-      setStateWithTimeout(copyButton, "copied");
-    } catch (error) {
-      try {
-        fallbackCopy(code);
-        setStateWithTimeout(copyButton, "copied");
-      } catch (fallbackError) {
-        setStateWithTimeout(copyButton, "error", 2200);
-      }
-    }
-  };
-
-  const resetHandler = () => {
-    if (copyButton.dataset.state === "copied") {
-      copyButton.dataset.state = "idle";
-    }
-  };
-
-  copyButton.addEventListener("click", copyHandler);
-  copyButton.addEventListener("blur", resetHandler);
-  copyButton.addEventListener("mouseleave", resetHandler);
-};
-
-selectCodeBlocks().forEach(bindCopyButton);
-
-const observer = new MutationObserver((mutations) => {
-  for (const mutation of mutations) {
-    mutation.addedNodes.forEach((node) => {
-      if (!(node instanceof HTMLElement)) return;
-      if (node.matches?.(CODE_BLOCK_SELECTOR)) {
-        bindCopyButton(node);
-      } else {
-        node
-          .querySelectorAll?.(CODE_BLOCK_SELECTOR)
-          .forEach((block) => bindCopyButton(block));
-      }
-    });
-  }
-});
-
-observer.observe(document.documentElement, {
-  childList: true,
-  subtree: true,
-});
-</script><div class="showybox frame-block"><svg style="overflow: visible; width: 45.454545455em; height: 4.7em; display: block" viewBox="0 0 500 51.7" width="500pt" height="51.7pt" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:h5="http://www.w3.org/1999/xhtml"><g><g><g><path fill="#ffffff" fill-rule="nonzero" d="M 0 0m 0 4.5c 0 -2.485281374 2.014718626 -4.5 4.5 -4.5h 491c 2.485281374 0 4.5 2.014718626 4.5 4.5v 42.7c 0 2.485281374 -2.014718626 4.5 -4.5 4.5h -491c -2.485281374 0 -4.5 -2.014718626 -4.5 -4.5Z "/><path fill="none" stroke="#000000" stroke-width="1" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4" stroke-dashoffset="0" stroke-dasharray="" d="M 0 0m 4.5 0h 491c 2.485281374 0 4.5 2.014718626 4.5 4.5v 42.7c 0 2.485281374 -2.014718626 4.5 -4.5 4.5h -491c -2.485281374 0 -4.5 -2.014718626 -4.5 -4.5v -42.7c 0 -2.485281374 2.014718626 -4.5 4.5 -4.5"/><g><g transform="translate(11 7.15)"><g transform="matrix(1 0 0 -1 0 7.7)"><use xlink:href="#gA9581C32D0A922F70D4A0F7080497A5B" x="0" y="0" fill="#000000" fill-rule="nonzero"/><use xlink:href="#gAC66EFC3608ED0921150EC55974FDB45" x="10.681944444" y="0" fill="#000000" fill-rule="nonzero"/><use xlink:href="#gAB9FA4B74E4433C4FB4BF28559719984" x="20.042944444" y="0" fill="#000000" fill-rule="nonzero"/><use xlink:href="#g4ACFFBE1ACEF7CD11DF53F085BA8C2CB" x="25.652944444" y="0" fill="#000000" fill-rule="nonzero"/><use xlink:href="#g8F0FDE05C7A9B9D6539525020F390384" x="35.025888889" y="0" fill="#000000" fill-rule="nonzero"/><use xlink:href="#gAB9FA4B74E4433C4FB4BF28559719984" x="41.163888889" y="0" fill="#000000" fill-rule="nonzero"/><use xlink:href="#g39DF3EFE766A4EBD3BC39FC61CAD3D5D" x="46.685888889" y="0" fill="#000000" fill-rule="nonzero"/><use xlink:href="#g30C59273918990BD0C6276F9B0E3CDEF" x="52.273888889" y="0" fill="#000000" fill-rule="nonzero"/><use xlink:href="#g96E5A42F7B4798CABD8AC2E4C596B313" x="61.514833333" y="0" fill="#000000" fill-rule="nonzero"/><use xlink:href="#g30C59273918990BD0C6276F9B0E3CDEF" x="67.960833333" y="0" fill="#000000" fill-rule="nonzero"/><use xlink:href="#g30C59273918990BD0C6276F9B0E3CDEF" x="73.966833333" y="0" fill="#000000" fill-rule="nonzero"/><use xlink:href="#g4ACFFBE1ACEF7CD11DF53F085BA8C2CB" x="79.972833333" y="0" fill="#000000" fill-rule="nonzero"/><use xlink:href="#g48AEC37E58D8F7AA122AB4E3F856D079" x="89.345777778" y="0" fill="#000000" fill-rule="nonzero"/><use xlink:href="#g27DC74D1E508D54ADAD6C5C098C927EF" x="95.802777778" y="0" fill="#000000" fill-rule="nonzero"/><use xlink:href="#g39DF3EFE766A4EBD3BC39FC61CAD3D5D" x="98.354777778" y="0" fill="#000000" fill-rule="nonzero"/><use xlink:href="#g30C59273918990BD0C6276F9B0E3CDEF" x="103.942777778" y="0" fill="#000000" fill-rule="nonzero"/><use xlink:href="#g4ACFFBE1ACEF7CD11DF53F085BA8C2CB" x="109.948777778" y="0" fill="#000000" fill-rule="nonzero"/><use xlink:href="#gAB9FA4B74E4433C4FB4BF28559719984" x="119.321722222" y="0" fill="#000000" fill-rule="nonzero"/><use xlink:href="#gE7F3169E2FEAE2B38E113FA456219505" x="128.166666667" y="0" fill="#000000" fill-rule="nonzero"/><use xlink:href="#gAB9FA4B74E4433C4FB4BF28559719984" x="131.884666667" y="0" fill="#000000" fill-rule="nonzero"/><use xlink:href="#g4ACFFBE1ACEF7CD11DF53F085BA8C2CB" x="137.494666667" y="0" fill="#000000" fill-rule="nonzero"/><use xlink:href="#gAC08F5C4ACE52FE5F60366147817421F" x="143.632666667" y="0" fill="#000000" fill-rule="nonzero"/><use xlink:href="#g6861916C19E7DD0FAA88EA0D3341CA61" x="150.078666667" y="0" fill="#000000" fill-rule="nonzero"/><use xlink:href="#gAC66EFC3608ED0921150EC55974FDB45" x="156.458666667" y="0" fill="#000000" fill-rule="nonzero"/><use xlink:href="#g4ACFFBE1ACEF7CD11DF53F085BA8C2CB" x="169.054611111" y="0" fill="#000000" fill-rule="nonzero"/><use xlink:href="#gC591C97401B0F488CC2FB4FB6EF1F7F5" x="175.192611111" y="0" fill="#000000" fill-rule="nonzero"/><use xlink:href="#gAC66EFC3608ED0921150EC55974FDB45" x="181.330611111" y="0" fill="#000000" fill-rule="nonzero"/><use xlink:href="#g96E5A42F7B4798CABD8AC2E4C596B313" x="190.691611111" y="0" fill="#000000" fill-rule="nonzero"/><use xlink:href="#g30C59273918990BD0C6276F9B0E3CDEF" x="197.137611111" y="0" fill="#000000" fill-rule="nonzero"/><use xlink:href="#gE7F3169E2FEAE2B38E113FA456219505" x="203.143611111" y="0" fill="#000000" fill-rule="nonzero"/><use xlink:href="#g18192D7BFF89A66CBAA38BC779635660" x="210.096555556" y="0" fill="#000000" fill-rule="nonzero"/><use xlink:href="#gE7F3169E2FEAE2B38E113FA456219505" x="214.155555556" y="0" fill="#000000" fill-rule="nonzero"/><use xlink:href="#g6861916C19E7DD0FAA88EA0D3341CA61" x="217.873555556" y="0" fill="#000000" fill-rule="nonzero"/><use xlink:href="#gAC66EFC3608ED0921150EC55974FDB45" x="224.253555556" y="0" fill="#000000" fill-rule="nonzero"/><use xlink:href="#gAAA81BA64840847BF89CA40A4EAE70B3" x="236.8495" y="0" fill="#000000" fill-rule="nonzero"/><use xlink:href="#g5EC888ADC277D1E4AF7A47F9CF26ED18" x="241.3925" y="0" fill="#000000" fill-rule="nonzero"/><use xlink:href="#gAAA81BA64840847BF89CA40A4EAE70B3" x="245.9795" y="0" fill="#000000" fill-rule="nonzero"/><use xlink:href="#g4C2B8BA49CF8FE80654C905FEE07D024" x="250.5225" y="0" fill="#000000" fill-rule="nonzero"/><use xlink:href="#g4C2B8BA49CF8FE80654C905FEE07D024" x="257.5735" y="0" fill="#000000" fill-rule="nonzero"/><use xlink:href="#gAB9FA4B74E4433C4FB4BF28559719984" x="267.859444444" y="0" fill="#000000" fill-rule="nonzero"/><use xlink:href="#g4ACFFBE1ACEF7CD11DF53F085BA8C2CB" x="273.469444444" y="0" fill="#000000" fill-rule="nonzero"/><use xlink:href="#gAC08F5C4ACE52FE5F60366147817421F" x="279.607444444" y="0" fill="#000000" fill-rule="nonzero"/><use xlink:href="#gE1842F8F727C9017C48FF4FEB6BA94B9" x="289.288388889" y="0" fill="#000000" fill-rule="nonzero"/><use xlink:href="#g8F0FDE05C7A9B9D6539525020F390384" x="293.446388889" y="0" fill="#000000" fill-rule="nonzero"/><use xlink:href="#g30C59273918990BD0C6276F9B0E3CDEF" x="299.584388889" y="0" fill="#000000" fill-rule="nonzero"/><use xlink:href="#g4ACFFBE1ACEF7CD11DF53F085BA8C2CB" x="305.590388889" y="0" fill="#000000" fill-rule="nonzero"/><use xlink:href="#g6CD62A55EF59781A17F5BBB10B72C50E" x="314.963333333" y="0" fill="#000000" fill-rule="nonzero"/><use xlink:href="#g30C59273918990BD0C6276F9B0E3CDEF" x="320.089333333" y="0" fill="#000000" fill-rule="nonzero"/><use xlink:href="#g4ACFFBE1ACEF7CD11DF53F085BA8C2CB" x="326.095333333" y="0" fill="#000000" fill-rule="nonzero"/><use xlink:href="#gE1842F8F727C9017C48FF4FEB6BA94B9" x="332.233333333" y="0" fill="#000000" fill-rule="nonzero"/><use xlink:href="#gE1842F8F727C9017C48FF4FEB6BA94B9" x="339.626277778" y="0" fill="#000000" fill-rule="nonzero"/><use xlink:href="#g6861916C19E7DD0FAA88EA0D3341CA61" x="343.751277778" y="0" fill="#000000" fill-rule="nonzero"/><use xlink:href="#gAB9FA4B74E4433C4FB4BF28559719984" x="353.366222222" y="0" fill="#000000" fill-rule="nonzero"/><use xlink:href="#gE7F3169E2FEAE2B38E113FA456219505" x="362.211166667" y="0" fill="#000000" fill-rule="nonzero"/><use xlink:href="#g6861916C19E7DD0FAA88EA0D3341CA61" x="365.929166667" y="0" fill="#000000" fill-rule="nonzero"/><use xlink:href="#g6861916C19E7DD0FAA88EA0D3341CA61" x="372.309166667" y="0" fill="#000000" fill-rule="nonzero"/><use xlink:href="#gAC66EFC3608ED0921150EC55974FDB45" x="378.689166667" y="0" fill="#000000" fill-rule="nonzero"/><use xlink:href="#g8F0FDE05C7A9B9D6539525020F390384" x="391.285111111" y="0" fill="#000000" fill-rule="nonzero"/><use xlink:href="#gAB9FA4B74E4433C4FB4BF28559719984" x="397.423111111" y="0" fill="#000000" fill-rule="nonzero"/><use xlink:href="#g39DF3EFE766A4EBD3BC39FC61CAD3D5D" x="402.945111111" y="0" fill="#000000" fill-rule="nonzero"/><use xlink:href="#g27DC74D1E508D54ADAD6C5C098C927EF" x="408.665111111" y="0" fill="#000000" fill-rule="nonzero"/><use xlink:href="#g4ACFFBE1ACEF7CD11DF53F085BA8C2CB" x="411.217111111" y="0" fill="#000000" fill-rule="nonzero"/><use xlink:href="#g48AEC37E58D8F7AA122AB4E3F856D079" x="417.355111111" y="0" fill="#000000" fill-rule="nonzero"/><use xlink:href="#gAAA81BA64840847BF89CA40A4EAE70B3" x="427.047055556" y="0" fill="#000000" fill-rule="nonzero"/><use xlink:href="#g4C2B8BA49CF8FE80654C905FEE07D024" x="431.590055556" y="0" fill="#000000" fill-rule="nonzero"/><use xlink:href="#g4C2B8BA49CF8FE80654C905FEE07D024" x="438.641055556" y="0" fill="#000000" fill-rule="nonzero"/><use xlink:href="#g96E5A42F7B4798CABD8AC2E4C596B313" x="448.927" y="0" fill="#000000" fill-rule="nonzero"/><use xlink:href="#g6861916C19E7DD0FAA88EA0D3341CA61" x="455.373" y="0" fill="#000000" fill-rule="nonzero"/><use xlink:href="#g4FC3D0C5563F592F2D5EF819C5CF2076" x="461.698" y="0" fill="#000000" fill-rule="nonzero"/><use xlink:href="#g30C59273918990BD0C6276F9B0E3CDEF" x="466.868" y="0" fill="#000000" fill-rule="nonzero"/><use xlink:href="#g6CD62A55EF59781A17F5BBB10B72C50E" x="472.874" y="0" fill="#000000" fill-rule="nonzero"/></g><g transform="matrix(1 0 0 -1 0 22.55)"><use xlink:href="#gCFEBD0161B267DD059584B1287215175" x="0" y="0" fill="#000000" fill-rule="nonzero"/><use xlink:href="#g6861916C19E7DD0FAA88EA0D3341CA61" x="5.951" y="0" fill="#000000" fill-rule="nonzero"/><use xlink:href="#g4ACFFBE1ACEF7CD11DF53F085BA8C2CB" x="12.331" y="0" fill="#000000" fill-rule="nonzero"/><use xlink:href="#gE1842F8F727C9017C48FF4FEB6BA94B9" x="18.469" y="0" fill="#000000" fill-rule="nonzero"/><use xlink:href="#gAB9FA4B74E4433C4FB4BF28559719984" x="22.594" y="0" fill="#000000" fill-rule="nonzero"/><use xlink:href="#g27DC74D1E508D54ADAD6C5C098C927EF" x="28.204" y="0" fill="#000000" fill-rule="nonzero"/><use xlink:href="#g4ACFFBE1ACEF7CD11DF53F085BA8C2CB" x="30.756" y="0" fill="#000000" fill-rule="nonzero"/><use xlink:href="#g27DC74D1E508D54ADAD6C5C098C927EF" x="36.894" y="0" fill="#000000" fill-rule="nonzero"/><use xlink:href="#g4ACFFBE1ACEF7CD11DF53F085BA8C2CB" x="39.446" y="0" fill="#000000" fill-rule="nonzero"/><use xlink:href="#g48AEC37E58D8F7AA122AB4E3F856D079" x="45.584" y="0" fill="#000000" fill-rule="nonzero"/><use xlink:href="#gAB9FA4B74E4433C4FB4BF28559719984" x="54.788117647" y="0" fill="#000000" fill-rule="nonzero"/><use xlink:href="#gE7F3169E2FEAE2B38E113FA456219505" x="63.145235294" y="0" fill="#000000" fill-rule="nonzero"/><use xlink:href="#gAB9FA4B74E4433C4FB4BF28559719984" x="66.863235294" y="0" fill="#000000" fill-rule="nonzero"/><use xlink:href="#g4ACFFBE1ACEF7CD11DF53F085BA8C2CB" x="72.473235294" y="0" fill="#000000" fill-rule="nonzero"/><use xlink:href="#gAC08F5C4ACE52FE5F60366147817421F" x="78.611235294" y="0" fill="#000000" fill-rule="nonzero"/><use xlink:href="#g6861916C19E7DD0FAA88EA0D3341CA61" x="85.057235294" y="0" fill="#000000" fill-rule="nonzero"/><use xlink:href="#gAC66EFC3608ED0921150EC55974FDB45" x="91.437235294" y="0" fill="#000000" fill-rule="nonzero"/><use xlink:href="#g4ACFFBE1ACEF7CD11DF53F085BA8C2CB" x="103.545352941" y="0" fill="#000000" fill-rule="nonzero"/><use xlink:href="#gC591C97401B0F488CC2FB4FB6EF1F7F5" x="109.683352941" y="0" fill="#000000" fill-rule="nonzero"/><use xlink:href="#gAC66EFC3608ED0921150EC55974FDB45" x="115.821352941" y="0" fill="#000000" fill-rule="nonzero"/><use xlink:href="#g96E5A42F7B4798CABD8AC2E4C596B313" x="125.182352941" y="0" fill="#000000" fill-rule="nonzero"/><use xlink:href="#g30C59273918990BD0C6276F9B0E3CDEF" x="131.628352941" y="0" fill="#000000" fill-rule="nonzero"/><use xlink:href="#gE7F3169E2FEAE2B38E113FA456219505" x="137.634352941" y="0" fill="#000000" fill-rule="nonzero"/><use xlink:href="#gA41DE6096C4E90BA3CF88428E3FAC5BC" x="141.352352941" y="0" fill="#000000" fill-rule="nonzero"/><use xlink:href="#g51962A97DC5CC3EF4B3F141DA109CADE" x="146.387470588" y="0" fill="#000000" fill-rule="nonzero"/><use xlink:href="#g30C59273918990BD0C6276F9B0E3CDEF" x="154.648470588" y="0" fill="#000000" fill-rule="nonzero"/><use xlink:href="#gCFEBD0161B267DD059584B1287215175" x="163.401588235" y="0" fill="#000000" fill-rule="nonzero"/><use xlink:href="#gAB9FA4B74E4433C4FB4BF28559719984" x="169.352588235" y="0" fill="#000000" fill-rule="nonzero"/><use xlink:href="#g4ACFFBE1ACEF7CD11DF53F085BA8C2CB" x="174.962588235" y="0" fill="#000000" fill-rule="nonzero"/><use xlink:href="#gCFEBD0161B267DD059584B1287215175" x="183.847705882" y="0" fill="#000000" fill-rule="nonzero"/><use xlink:href="#g8F0FDE05C7A9B9D6539525020F390384" x="189.798705882" y="0" fill="#000000" fill-rule="nonzero"/><use xlink:href="#g30C59273918990BD0C6276F9B0E3CDEF" x="195.936705882" y="0" fill="#000000" fill-rule="nonzero"/><use xlink:href="#gCFEBD0161B267DD059584B1287215175" x="201.942705882" y="0" fill="#000000" fill-rule="nonzero"/><use xlink:href="#g3B2DAF176C161631E64897C94A9B0B6D" x="207.893705882" y="0" fill="#000000" fill-rule="nonzero"/><use xlink:href="#gAC66EFC3608ED0921150EC55974FDB45" x="215.975823529" y="0" fill="#000000" fill-rule="nonzero"/><use xlink:href="#gAB9FA4B74E4433C4FB4BF28559719984" x="225.336823529" y="0" fill="#000000" fill-rule="nonzero"/><use xlink:href="#g4FC3D0C5563F592F2D5EF819C5CF2076" x="230.946823529" y="0" fill="#000000" fill-rule="nonzero"/><use xlink:href="#g27DC74D1E508D54ADAD6C5C098C927EF" x="236.171823529" y="0" fill="#000000" fill-rule="nonzero"/><use xlink:href="#gAC66EFC3608ED0921150EC55974FDB45" x="238.723823529" y="0" fill="#000000" fill-rule="nonzero"/><use xlink:href="#gC591C97401B0F488CC2FB4FB6EF1F7F5" x="248.084823529" y="0" fill="#000000" fill-rule="nonzero"/><use xlink:href="#gAC66EFC3608ED0921150EC55974FDB45" x="254.222823529" y="0" fill="#000000" fill-rule="nonzero"/><use xlink:href="#g6861916C19E7DD0FAA88EA0D3341CA61" x="266.330941176" y="0" fill="#000000" fill-rule="nonzero"/><use xlink:href="#g18192D7BFF89A66CBAA38BC779635660" x="272.710941176" y="0" fill="#000000" fill-rule="nonzero"/><use xlink:href="#gC9C23BB760C03F75EA01AD12CF996477" x="279.517058824" y="0" fill="#000000" fill-rule="nonzero"/><use xlink:href="#g4C2B8BA49CF8FE80654C905FEE07D024" x="285.842058824" y="0" fill="#000000" fill-rule="nonzero"/><use xlink:href="#g96E5A42F7B4798CABD8AC2E4C596B313" x="295.640176471" y="0" fill="#000000" fill-rule="nonzero"/><use xlink:href="#g6861916C19E7DD0FAA88EA0D3341CA61" x="302.086176471" y="0" fill="#000000" fill-rule="nonzero"/><use xlink:href="#g4FC3D0C5563F592F2D5EF819C5CF2076" x="308.411176471" y="0" fill="#000000" fill-rule="nonzero"/><use xlink:href="#g30C59273918990BD0C6276F9B0E3CDEF" x="313.581176471" y="0" fill="#000000" fill-rule="nonzero"/><use xlink:href="#g6CD62A55EF59781A17F5BBB10B72C50E" x="319.587176471" y="0" fill="#000000" fill-rule="nonzero"/><use xlink:href="#gE1842F8F727C9017C48FF4FEB6BA94B9" x="327.460294118" y="0" fill="#000000" fill-rule="nonzero"/><use xlink:href="#g6861916C19E7DD0FAA88EA0D3341CA61" x="331.585294118" y="0" fill="#000000" fill-rule="nonzero"/><use xlink:href="#g18192D7BFF89A66CBAA38BC779635660" x="340.712411765" y="0" fill="#000000" fill-rule="nonzero"/><use xlink:href="#g27DC74D1E508D54ADAD6C5C098C927EF" x="344.771411765" y="0" fill="#000000" fill-rule="nonzero"/><use xlink:href="#g4ACFFBE1ACEF7CD11DF53F085BA8C2CB" x="347.323411765" y="0" fill="#000000" fill-rule="nonzero"/><use xlink:href="#gAC08F5C4ACE52FE5F60366147817421F" x="353.461411765" y="0" fill="#000000" fill-rule="nonzero"/><use xlink:href="#g8F0FDE05C7A9B9D6539525020F390384" x="362.654529412" y="0" fill="#000000" fill-rule="nonzero"/><use xlink:href="#g27DC74D1E508D54ADAD6C5C098C927EF" x="368.792529412" y="0" fill="#000000" fill-rule="nonzero"/><use xlink:href="#g6CD62A55EF59781A17F5BBB10B72C50E" x="371.344529412" y="0" fill="#000000" fill-rule="nonzero"/><use xlink:href="#g4ACFFBE1ACEF7CD11DF53F085BA8C2CB" x="379.217647059" y="0" fill="#000000" fill-rule="nonzero"/><use xlink:href="#gC591C97401B0F488CC2FB4FB6EF1F7F5" x="385.355647059" y="0" fill="#000000" fill-rule="nonzero"/><use xlink:href="#gAC66EFC3608ED0921150EC55974FDB45" x="391.493647059" y="0" fill="#000000" fill-rule="nonzero"/><use xlink:href="#g96E5A42F7B4798CABD8AC2E4C596B313" x="400.854647059" y="0" fill="#000000" fill-rule="nonzero"/><use xlink:href="#g30C59273918990BD0C6276F9B0E3CDEF" x="407.300647059" y="0" fill="#000000" fill-rule="nonzero"/><use xlink:href="#gE7F3169E2FEAE2B38E113FA456219505" x="413.306647059" y="0" fill="#000000" fill-rule="nonzero"/><use xlink:href="#gA41DE6096C4E90BA3CF88428E3FAC5BC" x="417.024647059" y="0" fill="#000000" fill-rule="nonzero"/><use xlink:href="#gD7E818045BFE3CB6AC6A2B9CD6CE1DEC" x="422.059764706" y="0" fill="#000000" fill-rule="nonzero"/><use xlink:href="#g8F0FDE05C7A9B9D6539525020F390384" x="432.619764706" y="0" fill="#000000" fill-rule="nonzero"/><use xlink:href="#gAB9FA4B74E4433C4FB4BF28559719984" x="438.757764706" y="0" fill="#000000" fill-rule="nonzero"/><use xlink:href="#gE1842F8F727C9017C48FF4FEB6BA94B9" x="444.367764706" y="0" fill="#000000" fill-rule="nonzero"/><use xlink:href="#g27DC74D1E508D54ADAD6C5C098C927EF" x="451.272882353" y="0" fill="#000000" fill-rule="nonzero"/><use xlink:href="#g6CD62A55EF59781A17F5BBB10B72C50E" x="453.824882353" y="0" fill="#000000" fill-rule="nonzero"/><use xlink:href="#gE1842F8F727C9017C48FF4FEB6BA94B9" x="461.698" y="0" fill="#000000" fill-rule="nonzero"/><use xlink:href="#g8F0FDE05C7A9B9D6539525020F390384" x="465.856" y="0" fill="#000000" fill-rule="nonzero"/><use xlink:href="#g30C59273918990BD0C6276F9B0E3CDEF" x="471.994" y="0" fill="#000000" fill-rule="nonzero"/></g><g transform="matrix(1 0 0 -1 0 37.4)"><use xlink:href="#g263528B9424A233E49244B154F1F0244" x="0" y="0" fill="#000000" fill-rule="nonzero"/><use xlink:href="#gE7F3169E2FEAE2B38E113FA456219505" x="6.501" y="0" fill="#000000" fill-rule="nonzero"/><use xlink:href="#g6861916C19E7DD0FAA88EA0D3341CA61" x="10.219" y="0" fill="#000000" fill-rule="nonzero"/><use xlink:href="#g96E5A42F7B4798CABD8AC2E4C596B313" x="16.599" y="0" fill="#000000" fill-rule="nonzero"/><use xlink:href="#gAB9FA4B74E4433C4FB4BF28559719984" x="23.045" y="0" fill="#000000" fill-rule="nonzero"/><use xlink:href="#g96E5A42F7B4798CABD8AC2E4C596B313" x="28.655" y="0" fill="#000000" fill-rule="nonzero"/><use xlink:href="#g27DC74D1E508D54ADAD6C5C098C927EF" x="35.101" y="0" fill="#000000" fill-rule="nonzero"/><use xlink:href="#gA74858C3645F82CA1F5713B638110535" x="37.653" y="0" fill="#000000" fill-rule="nonzero"/><use xlink:href="#g27DC74D1E508D54ADAD6C5C098C927EF" x="40.073" y="0" fill="#000000" fill-rule="nonzero"/><use xlink:href="#gE1842F8F727C9017C48FF4FEB6BA94B9" x="42.625" y="0" fill="#000000" fill-rule="nonzero"/><use xlink:href="#g3ACE00D258CFCD968B4C2D080ACDAD1E" x="46.783" y="0" fill="#000000" fill-rule="nonzero"/><use xlink:href="#gE1842F8F727C9017C48FF4FEB6BA94B9" x="55.286" y="0" fill="#000000" fill-rule="nonzero"/><use xlink:href="#g8F0FDE05C7A9B9D6539525020F390384" x="59.444" y="0" fill="#000000" fill-rule="nonzero"/><use xlink:href="#gAB9FA4B74E4433C4FB4BF28559719984" x="65.582" y="0" fill="#000000" fill-rule="nonzero"/><use xlink:href="#gE1842F8F727C9017C48FF4FEB6BA94B9" x="71.192" y="0" fill="#000000" fill-rule="nonzero"/><use xlink:href="#g8F0FDE05C7A9B9D6539525020F390384" x="78.067" y="0" fill="#000000" fill-rule="nonzero"/><use xlink:href="#g30C59273918990BD0C6276F9B0E3CDEF" x="84.205" y="0" fill="#000000" fill-rule="nonzero"/><use xlink:href="#g253F85C31785D21F8C1437217580C6F1" x="92.928" y="0" fill="#000000" fill-rule="nonzero"/><use xlink:href="#g27DC74D1E508D54ADAD6C5C098C927EF" x="101.552" y="0" fill="#000000" fill-rule="nonzero"/><use xlink:href="#gA74858C3645F82CA1F5713B638110535" x="104.104" y="0" fill="#000000" fill-rule="nonzero"/><use xlink:href="#gA74858C3645F82CA1F5713B638110535" x="106.524" y="0" fill="#000000" fill-rule="nonzero"/><use xlink:href="#g18192D7BFF89A66CBAA38BC779635660" x="111.661" y="0" fill="#000000" fill-rule="nonzero"/><use xlink:href="#g27DC74D1E508D54ADAD6C5C098C927EF" x="115.72" y="0" fill="#000000" fill-rule="nonzero"/><use xlink:href="#g4ACFFBE1ACEF7CD11DF53F085BA8C2CB" x="118.272" y="0" fill="#000000" fill-rule="nonzero"/><use xlink:href="#gAC08F5C4ACE52FE5F60366147817421F" x="124.41" y="0" fill="#000000" fill-rule="nonzero"/><use xlink:href="#g8F0FDE05C7A9B9D6539525020F390384" x="133.573" y="0" fill="#000000" fill-rule="nonzero"/><use xlink:href="#g27DC74D1E508D54ADAD6C5C098C927EF" x="139.711" y="0" fill="#000000" fill-rule="nonzero"/><use xlink:href="#g6CD62A55EF59781A17F5BBB10B72C50E" x="142.263" y="0" fill="#000000" fill-rule="nonzero"/><use xlink:href="#g4ACFFBE1ACEF7CD11DF53F085BA8C2CB" x="150.106" y="0" fill="#000000" fill-rule="nonzero"/><use xlink:href="#gC591C97401B0F488CC2FB4FB6EF1F7F5" x="156.244" y="0" fill="#000000" fill-rule="nonzero"/><use xlink:href="#gAC66EFC3608ED0921150EC55974FDB45" x="162.382" y="0" fill="#000000" fill-rule="nonzero"/><use xlink:href="#g96E5A42F7B4798CABD8AC2E4C596B313" x="171.743" y="0" fill="#000000" fill-rule="nonzero"/><use xlink:href="#g30C59273918990BD0C6276F9B0E3CDEF" x="178.189" y="0" fill="#000000" fill-rule="nonzero"/><use xlink:href="#gE7F3169E2FEAE2B38E113FA456219505" x="184.195" y="0" fill="#000000" fill-rule="nonzero"/><use xlink:href="#gF6CDF85A3882DB4591FDBFF8202DC5E1" x="187.913" y="0" fill="#000000" fill-rule="nonzero"/></g></g></g></g></g></g><defs><symbol id="gA9581C32D0A922F70D4A0F7080497A5B" overflow="visible"><path d="M 0 0m 6.358 0l -3.091 7.7h 0.935l 3.135 -7.7h -0.979Z m -6.259 0l 3.135 7.7h 0.946l -3.091 -7.7h -0.99Z m 1.485 2.189v 0.836h 4.279v -0.836h -4.279Z "/></symbol><symbol id="gAC66EFC3608ED0921150EC55974FDB45" overflow="visible"><path d="M 0 0m 0.77 0v 5.5h 0.825l 0.044 -0.77q 0.253 0.44 0.649 0.671q 0.396 0.231 0.924 0.231q 0.66 0 1.1275 -0.308q 0.4675 -0.308 0.6765 -0.935q 0.231 0.605 0.6765 0.924q 0.4455 0.319 1.0615 0.319q 0.924 0 1.4575 -0.616q 0.5335 -0.616 0.5225 -1.87v -3.146h -0.88v 2.816q 0 0.814 -0.1705 1.243q -0.1705 0.429 -0.4565 0.5885q -0.286 0.1595 -0.66 0.1595q -0.649 0 -1.012 -0.5115q -0.363 -0.5115 -0.363 -1.4465v -2.849h -0.88v 2.816q 0 0.814 -0.1705 1.243q -0.1705 0.429 -0.462 0.5885q -0.2915 0.1595 -0.6655 0.1595q -0.638 0 -1.001 -0.5115q -0.363 -0.5115 -0.363 -1.4465v -2.849h -0.88Z "/></symbol><symbol id="gAB9FA4B74E4433C4FB4BF28559719984" overflow="visible"><path d="M 0 0m 4.158 0l -0.044 0.902v 2.002q 0 0.649 -0.143 1.0725q -0.143 0.4235 -0.451 0.6435q -0.308 0.22 -0.803 0.22q -0.451 0 -0.7755 -0.1815q -0.3245 -0.1815 -0.5335 -0.5775l -0.792 0.308q 0.209 0.385 0.506 0.6655q 0.297 0.2805 0.693 0.429q 0.396 0.1485 0.902 0.1485q 0.77 0 1.2705 -0.3025q 0.5005 -0.3025 0.7535 -0.891q 0.253 -0.5885 0.242 -1.4575l -0.011 -2.981h -0.814Z m -1.65 -0.132q -0.968 0 -1.5125 0.4455q -0.5445 0.4455 -0.5445 1.2375q 0 0.836 0.5555 1.2815q 0.5555 0.4455 1.5565 0.4455h 1.573v -0.737h -1.375q -0.77 0 -1.0945 -0.253q -0.3245 -0.253 -0.3245 -0.726q 0 -0.429 0.319 -0.6765q 0.319 -0.2475 0.891 -0.2475q 0.473 0 0.825 0.2035q 0.352 0.2035 0.5445 0.583q 0.1925 0.3795 0.1925 0.8965h 0.374q 0 -1.122 -0.506 -1.7875q -0.506 -0.6655 -1.474 -0.6655Z "/></symbol><symbol id="g4ACFFBE1ACEF7CD11DF53F085BA8C2CB" overflow="visible"><path d="M 0 0m 0.77 0v 5.5h 0.825l 0.055 -1.012v -4.488h -0.88Z m 3.861 0v 2.816h 0.88v -2.816h -0.88Z m 0 2.816q 0 0.814 -0.187 1.243q -0.187 0.429 -0.517 0.5885q -0.33 0.1595 -0.748 0.1595q -0.726 0 -1.1275 -0.5115q -0.4015 -0.5115 -0.4015 -1.4465h -0.429q 0 0.869 0.253 1.496q 0.253 0.627 0.737 0.957q 0.484 0.33 1.166 0.33q 0.649 0 1.1275 -0.2585q 0.4785 -0.2585 0.748 -0.8195q 0.2695 -0.561 0.2585 -1.474v -0.264h -0.88Z "/></symbol><symbol id="g8F0FDE05C7A9B9D6539525020F390384" overflow="visible"><path d="M 0 0m 0.77 0v 7.7h 0.88v -7.7h -0.88Z m 3.872 0v 2.816h 0.88v -2.816h -0.88Z m 0 2.816q 0 0.814 -0.1925 1.243q -0.1925 0.429 -0.5225 0.5885q -0.33 0.1595 -0.748 0.1595q -0.726 0 -1.1275 -0.5115q -0.4015 -0.5115 -0.4015 -1.4465h -0.429q 0 0.869 0.2585 1.496q 0.2585 0.627 0.7425 0.957q 0.484 0.33 1.166 0.33q 0.638 0 1.122 -0.2585q 0.484 -0.2585 0.7535 -0.8195q 0.2695 -0.561 0.2585 -1.474v -0.264h -0.88Z "/></symbol><symbol id="g39DF3EFE766A4EBD3BC39FC61CAD3D5D" overflow="visible"><path d="M 0 0m 2.453 0l 2.244 5.5h 0.924l -2.299 -5.5h -0.869Z m -0.055 0l -2.299 5.5h 0.913l 2.244 -5.5h -0.858Z "/></symbol><symbol id="g30C59273918990BD0C6276F9B0E3CDEF" overflow="visible"><path d="M 0 0m 3.179 -0.132q -0.803 0 -1.419 0.3685q -0.616 0.3685 -0.9625 1.0175q -0.3465 0.649 -0.3465 1.496q 0 0.847 0.3465 1.496q 0.3465 0.649 0.957 1.0175q 0.6105 0.3685 1.4025 0.3685q 0.77 0 1.331 -0.3795q 0.561 -0.3795 0.869 -1.0615q 0.308 -0.682 0.308 -1.606h -4.543l 0.22 0.187q 0 -0.66 0.2365 -1.133q 0.2365 -0.473 0.6655 -0.7205q 0.429 -0.2475 0.979 -0.2475q 0.583 0 0.9845 0.275q 0.4015 0.275 0.6215 0.726l 0.759 -0.385q -0.209 -0.429 -0.5555 -0.748q -0.3465 -0.319 -0.814 -0.495q -0.4675 -0.176 -1.0395 -0.176Z m -1.782 3.278l -0.231 0.176h 3.795l -0.231 -0.187q 0 0.528 -0.209 0.913q -0.209 0.385 -0.561 0.594q -0.352 0.209 -0.814 0.209q -0.451 0 -0.8525 -0.209q -0.4015 -0.209 -0.649 -0.5885q -0.2475 -0.3795 -0.2475 -0.9075Z "/></symbol><symbol id="g96E5A42F7B4798CABD8AC2E4C596B313" overflow="visible"><path d="M 0 0m 0.77 0v 7.7h 0.88v -6.677l -0.044 -1.023h -0.836Z m 2.739 -0.132q -0.693 0 -1.2155 0.363q -0.5225 0.363 -0.8085 1.0175q -0.286 0.6545 -0.286 1.5015q 0 0.858 0.286 1.507q 0.286 0.649 0.8085 1.012q 0.5225 0.363 1.2155 0.363q 0.737 0 1.298 -0.363q 0.561 -0.363 0.8745 -1.012q 0.3135 -0.649 0.3135 -1.507q 0 -0.847 -0.3135 -1.5015q -0.3135 -0.6545 -0.8745 -1.0175q -0.561 -0.363 -1.298 -0.363Z m -0.198 0.803q 0.517 0 0.9185 0.264q 0.4015 0.264 0.638 0.737q 0.2365 0.473 0.2365 1.078q 0 0.605 -0.2255 1.078q -0.2255 0.473 -0.6325 0.737q -0.407 0.264 -0.924 0.264q -0.484 0 -0.8635 -0.264q -0.3795 -0.264 -0.594 -0.737q -0.2145 -0.473 -0.2145 -1.078q 0 -0.605 0.2145 -1.078q 0.2145 -0.473 0.5885 -0.737q 0.374 -0.264 0.858 -0.264Z "/></symbol><symbol id="g48AEC37E58D8F7AA122AB4E3F856D079" overflow="visible"><path d="M 0 0m 2.97 -2.332q -0.528 0 -0.9625 0.1045q -0.4345 0.1045 -0.737 0.231q -0.3025 0.1265 -0.4345 0.2145l 0.33 0.715q 0.143 -0.077 0.407 -0.1925q 0.264 -0.1155 0.6215 -0.198q 0.3575 -0.0825 0.7645 -0.0825q 0.528 0 0.9515 0.2145q 0.4235 0.2145 0.66 0.671q 0.2365 0.4565 0.2365 1.1715v 4.983h 0.88v -4.972q 0 -0.946 -0.352 -1.584q -0.352 -0.638 -0.968 -0.957q -0.616 -0.319 -1.397 -0.319Z m -0.033 2.376q -0.737 0 -1.298 0.352q -0.561 0.352 -0.8745 0.9845q -0.3135 0.6325 -0.3135 1.4465q 0 0.836 0.3135 1.4685q 0.3135 0.6325 0.8745 0.9845q 0.561 0.352 1.298 0.352q 0.693 0 1.21 -0.352q 0.517 -0.352 0.8085 -0.9845q 0.2915 -0.6325 0.2915 -1.4685q 0 -0.825 -0.2915 -1.452q -0.2915 -0.627 -0.8085 -0.979q -0.517 -0.352 -1.21 -0.352Z m 0.209 0.759q 0.484 0 0.858 0.264q 0.374 0.264 0.583 0.7205q 0.209 0.4565 0.209 1.0615q 0 0.583 -0.2145 1.0395q -0.2145 0.4565 -0.583 0.715q -0.3685 0.2585 -0.8635 0.2585q -0.517 0 -0.9185 -0.2585q -0.4015 -0.2585 -0.627 -0.715q -0.2255 -0.4565 -0.2255 -1.0395q 0 -0.605 0.231 -1.0615q 0.231 -0.4565 0.6325 -0.7205q 0.4015 -0.264 0.9185 -0.264Z "/></symbol><symbol id="g27DC74D1E508D54ADAD6C5C098C927EF" overflow="visible"><path d="M 0 0m 0.825 0v 5.5h 0.88v -5.5h -0.88Z m 0.451 6.776q -0.22 0 -0.385 0.165q -0.165 0.165 -0.165 0.385q 0 0.231 0.165 0.3905q 0.165 0.1595 0.385 0.1595q 0.231 0 0.3905 -0.1595q 0.1595 -0.1595 0.1595 -0.3905q 0 -0.22 -0.1595 -0.385q -0.1595 -0.165 -0.3905 -0.165Z "/></symbol><symbol id="gE7F3169E2FEAE2B38E113FA456219505" overflow="visible"><path d="M 0 0m 1.254 2.981q 0 0.891 0.341 1.4465q 0.341 0.5555 0.8745 0.825q 0.5335 0.2695 1.1275 0.2695v -0.825q -0.484 0 -0.9295 -0.1595q -0.4455 -0.1595 -0.7315 -0.5225q -0.286 -0.363 -0.286 -0.99l -0.396 -0.044Z m -0.484 -2.981v 5.5h 0.88v -5.5h -0.88Z "/></symbol><symbol id="gAC08F5C4ACE52FE5F60366147817421F" overflow="visible"><path d="M 0 0m 4.84 0l -0.044 1.023v 6.677h 0.88v -7.7h -0.836Z m -1.903 -0.132q -0.737 0 -1.298 0.363q -0.561 0.363 -0.8745 1.0175q -0.3135 0.6545 -0.3135 1.5015q 0 0.858 0.3135 1.507q 0.3135 0.649 0.8745 1.012q 0.561 0.363 1.298 0.363q 0.693 0 1.2155 -0.363q 0.5225 -0.363 0.8085 -1.012q 0.286 -0.649 0.286 -1.507q 0 -0.847 -0.286 -1.5015q -0.286 -0.6545 -0.8085 -1.0175q -0.5225 -0.363 -1.2155 -0.363Z m 0.198 0.803q 0.484 0 0.858 0.264q 0.374 0.264 0.5885 0.737q 0.2145 0.473 0.2145 1.078q 0 0.605 -0.2145 1.078q -0.2145 0.473 -0.5885 0.737q -0.374 0.264 -0.869 0.264q -0.517 0 -0.9185 -0.264q -0.4015 -0.264 -0.6325 -0.737q -0.231 -0.473 -0.231 -1.078q 0 -0.605 0.231 -1.078q 0.231 -0.473 0.638 -0.737q 0.407 -0.264 0.924 -0.264Z "/></symbol><symbol id="g6861916C19E7DD0FAA88EA0D3341CA61" overflow="visible"><path d="M 0 0m 3.201 -0.132q -0.803 0 -1.4245 0.3685q -0.6215 0.3685 -0.9735 1.0175q -0.352 0.649 -0.352 1.496q 0 0.847 0.3465 1.496q 0.3465 0.649 0.968 1.0175q 0.6215 0.3685 1.4135 0.3685q 0.814 0 1.4355 -0.3685q 0.6215 -0.3685 0.968 -1.0175q 0.3465 -0.649 0.3465 -1.496q 0 -0.847 -0.3465 -1.496q -0.3465 -0.649 -0.9625 -1.0175q -0.616 -0.3685 -1.419 -0.3685Z m 0 0.814q 0.55 0 0.957 0.264q 0.407 0.264 0.6435 0.726q 0.2365 0.462 0.2365 1.078q 0 0.616 -0.2365 1.078q -0.2365 0.462 -0.6545 0.726q -0.418 0.264 -0.968 0.264q -0.539 0 -0.9515 -0.264q -0.4125 -0.264 -0.649 -0.726q -0.2365 -0.462 -0.2365 -1.078q 0 -0.605 0.2365 -1.0725q 0.2365 -0.4675 0.66 -0.7315q 0.4235 -0.264 0.9625 -0.264Z "/></symbol><symbol id="gC591C97401B0F488CC2FB4FB6EF1F7F5" overflow="visible"><path d="M 0 0m 4.543 0l -0.055 1.012v 4.488h 0.88v -5.5h -0.825Z m -3.916 2.684v 2.816h 0.88v -2.816h -0.88Z m 0.88 0q 0 -0.814 0.187 -1.243q 0.187 -0.429 0.5225 -0.5885q 0.3355 -0.1595 0.7535 -0.1595q 0.715 0 1.1165 0.517q 0.4015 0.517 0.4015 1.441h 0.429q 0 -0.869 -0.253 -1.496q -0.253 -0.627 -0.7315 -0.957q -0.4785 -0.33 -1.1715 -0.33q -0.638 0 -1.122 0.2585q -0.484 0.2585 -0.748 0.825q -0.264 0.5665 -0.264 1.4685v 0.264h 0.88Z "/></symbol><symbol id="g18192D7BFF89A66CBAA38BC779635660" overflow="visible"><path d="M 0 0m 1.32 0v 6.127q 0 0.858 0.4015 1.2925q 0.4015 0.4345 1.2265 0.4345q 0.22 0 0.495 -0.077q 0.275 -0.077 0.583 -0.22l -0.33 -0.693q -0.253 0.099 -0.429 0.154q -0.176 0.055 -0.297 0.055q -0.385 0 -0.5775 -0.2475q -0.1925 -0.2475 -0.1925 -0.7645v -6.061h -0.88Z m -1.012 4.741v 0.759h 3.487v -0.759h -3.487Z "/></symbol><symbol id="gAAA81BA64840847BF89CA40A4EAE70B3" overflow="visible"><path d="M 0 0m 2.387 0v 7.205l 0.077 0.495h 0.836v -7.7h -0.913Z m -1.727 5.72v 0.847q 0.231 -0.011 0.55 0.154q 0.319 0.165 0.66 0.429q 0.341 0.264 0.594 0.55l 0.572 -0.627q -0.363 -0.385 -0.759 -0.693q -0.396 -0.308 -0.803 -0.4895q -0.407 -0.1815 -0.814 -0.1705Z "/></symbol><symbol id="g5EC888ADC277D1E4AF7A47F9CF26ED18" overflow="visible"><path d="M 0 0m 0.638 2.871v 0.803h 3.3v -0.803h -3.3Z "/></symbol><symbol id="g4C2B8BA49CF8FE80654C905FEE07D024" overflow="visible"><path d="M 0 0m 3.52 -0.132q -0.88 0 -1.562 0.5115q -0.682 0.5115 -1.067 1.408q -0.385 0.8965 -0.385 2.0625q 0 1.166 0.385 2.0625q 0.385 0.8965 1.0615 1.408q 0.6765 0.5115 1.5675 0.5115q 0.891 0 1.5675 -0.5115q 0.6765 -0.5115 1.067 -1.408q 0.3905 -0.8965 0.3905 -2.0625q 0 -1.166 -0.385 -2.0625q -0.385 -0.8965 -1.067 -1.408q -0.682 -0.5115 -1.573 -0.5115Z m 0 0.836q 0.616 0 1.0945 0.407q 0.4785 0.407 0.748 1.111q 0.2695 0.704 0.2695 1.628q 0 0.924 -0.2695 1.6335q -0.2695 0.7095 -0.748 1.111q -0.4785 0.4015 -1.0945 0.4015q -0.616 0 -1.089 -0.4015q -0.473 -0.4015 -0.7425 -1.111q -0.2695 -0.7095 -0.2695 -1.6335q 0 -0.924 0.2695 -1.628q 0.2695 -0.704 0.748 -1.111q 0.4785 -0.407 1.0835 -0.407Z "/></symbol><symbol id="gE1842F8F727C9017C48FF4FEB6BA94B9" overflow="visible"><path d="M 0 0m 2.838 -0.132q -0.803 0 -1.243 0.418q -0.44 0.418 -0.44 1.177v 5.753h 0.88v -5.665q 0 -0.418 0.2255 -0.6435q 0.2255 -0.2255 0.6325 -0.2255q 0.132 0 0.2585 0.0385q 0.1265 0.0385 0.3355 0.1925l 0.341 -0.715q -0.286 -0.187 -0.517 -0.2585q -0.231 -0.0715 -0.473 -0.0715Z m -2.64 4.851v 0.781h 3.487v -0.781h -3.487Z "/></symbol><symbol id="g6CD62A55EF59781A17F5BBB10B72C50E" overflow="visible"><path d="M 0 0m 2.695 -0.132q -0.605 0 -1.056 0.1815q -0.451 0.1815 -0.7535 0.4785q -0.3025 0.297 -0.4345 0.649l 0.77 0.319q 0.187 -0.374 0.561 -0.605q 0.374 -0.231 0.825 -0.231q 0.517 0 0.869 0.2035q 0.352 0.2035 0.352 0.5775q 0 0.341 -0.2585 0.55q -0.2585 0.209 -0.7645 0.341l -0.528 0.143q -0.748 0.198 -1.166 0.5995q -0.418 0.4015 -0.418 0.9075q 0 0.781 0.5115 1.2155q 0.5115 0.4345 1.5235 0.4345q 0.484 0 0.88 -0.143q 0.396 -0.143 0.682 -0.4015q 0.286 -0.2585 0.418 -0.6105l -0.77 -0.341q -0.143 0.374 -0.473 0.539q -0.33 0.165 -0.803 0.165q -0.506 0 -0.792 -0.2145q -0.286 -0.2145 -0.286 -0.5995q 0 -0.22 0.2365 -0.4125q 0.2365 -0.1925 0.6985 -0.3135l 0.55 -0.143q 0.539 -0.132 0.902 -0.3905q 0.363 -0.2585 0.55 -0.5885q 0.187 -0.33 0.187 -0.704q 0 -0.495 -0.264 -0.858q -0.264 -0.363 -0.715 -0.5555q -0.451 -0.1925 -1.034 -0.1925Z "/></symbol><symbol id="g4FC3D0C5563F592F2D5EF819C5CF2076" overflow="visible"><path d="M 0 0m 0.11 0l 2.244 3.157l 1.584 2.343h 1.045l -2.09 -2.97l -1.716 -2.53h -1.067Z m 3.949 0l -1.694 2.53l -2.112 2.97h 1.045l 1.595 -2.343l 2.222 -3.157h -1.056Z "/></symbol><symbol id="gCFEBD0161B267DD059584B1287215175" overflow="visible"><path d="M 0 0m 3.223 -0.132q -0.814 0 -1.441 0.3685q -0.627 0.3685 -0.979 1.0175q -0.352 0.649 -0.352 1.496q 0 0.847 0.3465 1.496q 0.3465 0.649 0.9735 1.0175q 0.627 0.3685 1.43 0.3685q 0.792 0 1.419 -0.363q 0.627 -0.363 0.957 -1.023l -0.803 -0.363q -0.22 0.44 -0.638 0.6875q -0.418 0.2475 -0.957 0.2475q -0.539 0 -0.9515 -0.264q -0.4125 -0.264 -0.649 -0.7315q -0.2365 -0.4675 -0.2365 -1.0725q 0 -0.605 0.2365 -1.0725q 0.2365 -0.4675 0.66 -0.7315q 0.4235 -0.264 0.9625 -0.264q 0.539 0 0.9625 0.275q 0.4235 0.275 0.6435 0.77l 0.803 -0.363q -0.33 -0.704 -0.957 -1.1q -0.627 -0.396 -1.43 -0.396Z "/></symbol><symbol id="gA41DE6096C4E90BA3CF88428E3FAC5BC" overflow="visible"><path d="M 0 0m 1.144 -0.154q -0.253 0 -0.4345 0.1815q -0.1815 0.1815 -0.1815 0.4235q 0 0.253 0.1815 0.4345q 0.1815 0.1815 0.4345 0.1815q 0.253 0 0.429 -0.1815q 0.176 -0.1815 0.176 -0.4345q 0 -0.242 -0.176 -0.4235q -0.176 -0.1815 -0.429 -0.1815Z "/></symbol><symbol id="g51962A97DC5CC3EF4B3F141DA109CADE" overflow="visible"><path d="M 0 0m 6.314 0v 7.7h 0.924v -7.7h -0.924Z m -5.291 0v 7.7h 0.935v -7.7h -0.935Z m 0.825 3.542v 0.847h 4.664v -0.847h -4.664Z "/></symbol><symbol id="g3B2DAF176C161631E64897C94A9B0B6D" overflow="visible"><path d="M 0 0m 1.628 1.771l -0.561 0.605l 2.926 3.124h 1.111l -3.476 -3.729Z m -0.858 -1.771v 7.7h 0.88v -7.7h -0.88Z m 3.465 0l -2.09 3.157l 0.572 0.616l 2.607 -3.773h -1.089Z "/></symbol><symbol id="gC9C23BB760C03F75EA01AD12CF996477" overflow="visible"><path d="M 0 0m 3.19 -0.132q -0.462 0 -0.9405 0.1375q -0.4785 0.1375 -0.902 0.4235q -0.4235 0.286 -0.6985 0.737l 0.748 0.429q 0.385 -0.484 0.836 -0.704q 0.451 -0.22 0.935 -0.22q 0.759 0 1.2375 0.4675q 0.4785 0.4675 0.4785 1.2265q 0 0.748 -0.462 1.221q -0.462 0.473 -1.21 0.473q -0.407 0 -0.803 -0.1815q -0.396 -0.1815 -0.616 -0.4455l -0.836 0.198l 0.374 4.07h 4.103v -0.836h -3.278l -0.231 -2.453q 0.308 0.187 0.682 0.297q 0.374 0.11 0.759 0.11q 0.704 0 1.254 -0.308q 0.55 -0.308 0.869 -0.858q 0.319 -0.55 0.319 -1.265q 0 -0.748 -0.3355 -1.3145q -0.3355 -0.5665 -0.924 -0.8855q -0.5885 -0.319 -1.3585 -0.319Z "/></symbol><symbol id="gD7E818045BFE3CB6AC6A2B9CD6CE1DEC" overflow="visible"><path d="M 0 0m 7.139 0l 2.376 7.7h 0.935l -2.387 -7.7h -0.924Z m -4.686 0l -2.354 7.7h 0.935l 2.332 -7.7h -0.913Z m 0.099 0l 2.266 7.7h 0.891l -2.266 -7.7h -0.891Z m 4.51 0l -2.211 7.7h 0.891l 2.244 -7.7h -0.924Z "/></symbol><symbol id="g263528B9424A233E49244B154F1F0244" overflow="visible"><path d="M 0 0m 0.825 -2.2v 7.7h 0.825l 0.055 -1.012v -6.688h -0.88Z m 2.739 2.068q -0.693 0 -1.2155 0.363q -0.5225 0.363 -0.8085 1.0175q -0.286 0.6545 -0.286 1.5015q 0 0.858 0.286 1.507q 0.286 0.649 0.8085 1.012q 0.5225 0.363 1.2155 0.363q 0.737 0 1.298 -0.363q 0.561 -0.363 0.8745 -1.012q 0.3135 -0.649 0.3135 -1.507q 0 -0.847 -0.3135 -1.5015q -0.3135 -0.6545 -0.8745 -1.0175q -0.561 -0.363 -1.298 -0.363Z m -0.198 0.803q 0.517 0 0.9185 0.264q 0.4015 0.264 0.638 0.737q 0.2365 0.473 0.2365 1.078q 0 0.605 -0.2255 1.078q -0.2255 0.473 -0.6325 0.737q -0.407 0.264 -0.924 0.264q -0.484 0 -0.8635 -0.264q -0.3795 -0.264 -0.594 -0.737q -0.2145 -0.473 -0.2145 -1.078q 0 -0.605 0.2145 -1.078q 0.2145 -0.473 0.5885 -0.737q 0.374 -0.264 0.858 -0.264Z "/></symbol><symbol id="gA74858C3645F82CA1F5713B638110535" overflow="visible"><path d="M 0 0m 0.77 0v 7.7h 0.88v -7.7h -0.88Z "/></symbol><symbol id="g3ACE00D258CFCD968B4C2D080ACDAD1E" overflow="visible"><path d="M 0 0m 1.265 -2.332q -0.209 0 -0.484 0.0825q -0.275 0.0825 -0.583 0.2145l 0.33 0.737q 0.253 -0.11 0.4455 -0.165q 0.1925 -0.055 0.3025 -0.055q 0.297 0 0.4895 0.1595q 0.1925 0.1595 0.3245 0.4565l 0.627 1.496l 2.035 4.906h 0.946l -2.64 -6.27q -0.209 -0.484 -0.4345 -0.836q -0.2255 -0.352 -0.5445 -0.539q -0.319 -0.187 -0.814 -0.187Z m 1.21 2.332l -2.376 5.5h 0.935l 2.046 -4.895l 0.264 -0.605h -0.869Z "/></symbol><symbol id="g253F85C31785D21F8C1437217580C6F1" overflow="visible"><path d="M 0 0m 5.764 0l 1.859 5.5h 0.891l -1.87 -5.5h -0.88Z m -3.74 0l 1.859 5.5h 0.825l -1.837 -5.5h -0.847Z m -0.044 0l -1.87 5.5h 0.891l 1.837 -5.5h -0.858Z m 3.784 0l -1.837 5.5h 0.836l 1.837 -5.5h -0.836Z "/></symbol><symbol id="gF6CDF85A3882DB4591FDBFF8202DC5E1" overflow="visible"><path d="M 0 0m 1.925 2.068l -0.011 1.958l 0.572 0.022q 0.726 0.011 1.188 0.4125q 0.462 0.4015 0.462 1.0945q 0 0.627 -0.4345 1.0395q -0.4345 0.4125 -1.1275 0.4125q -0.506 0 -0.8855 -0.2365q -0.3795 -0.2365 -0.5115 -0.5885l -0.825 0.253q 0.22 0.616 0.7975 1.0065q 0.5775 0.3905 1.4245 0.3905q 0.726 0 1.276 -0.2915q 0.55 -0.2915 0.869 -0.8085q 0.319 -0.517 0.319 -1.177q 0 -0.627 -0.2805 -1.111q -0.2805 -0.484 -0.7755 -0.7755q -0.495 -0.2915 -1.155 -0.3465v -1.254h -0.902Z m 0.451 -2.222q -0.264 0 -0.44 0.176q -0.176 0.176 -0.176 0.429q 0 0.264 0.176 0.44q 0.176 0.176 0.44 0.176q 0.264 0 0.4345 -0.176q 0.1705 -0.176 0.1705 -0.44q 0 -0.253 -0.1705 -0.429q -0.1705 -0.176 -0.4345 -0.176Z "/></symbol></defs></svg></div><p><em>Intuitively, the answer to this question is <math><mfrac><mn>1</mn><mn>2</mn></mfrac></math>, this article tries to mathematically arrive to the answer by using Conditional Probabilities and the Total Probability Theorem. [Disclaimer: This is a very overcomplicated way to arrive to the result.]</em></p><p><strong>Solution</strong></p><p>Here, there exist two random elements - selection of number, and arrangement of boxes in the room - making it difficult to perform a probability calculation. Let us fix one of them for now. Say, his randomly chosen number is <math><mi>𝑁</mi><mo>=</mo><mn>10</mn></math>.</p><p>Now, let us assume that the boxes are arranged randomly, and he checks them in order of their positioning. So he checks the first box, then the second, then the third, and so on.</p><p>Let <math><msub><mi>𝐴</mi><mi>𝑛</mi></msub></math> denote the event that he finds his number (10) in the <math><msup><mi>𝑛</mi><mtext>th</mtext></msup></math> box.</p><p>Before he opens any box, he has no knowledge of any number, so the probabilities are:</p><math display="block"><mi>𝑃</mi><mrow><mo>(</mo><msub><mi>𝐴</mi><mn>1</mn></msub><mo>)</mo></mrow><mo>=</mo><mfrac><mn>1</mn><mn>100</mn></mfrac><mo>,</mo><mi>𝑃</mi><mrow><mo>(</mo><msub><mi>𝐴</mi><mn>2</mn></msub><mo>)</mo></mrow><mo>=</mo><mfrac><mn>1</mn><mn>100</mn></mfrac><mo>,</mo><mi>𝑃</mi><mrow><mo>(</mo><msub><mi>𝐴</mi><mn>3</mn></msub><mo>)</mo></mrow><mo>=</mo><mfrac><mn>1</mn><mn>100</mn></mfrac><mo>,</mo><mi>…</mi><mo>,</mo><mi>𝑃</mi><mrow><mo>(</mo><msub><mi>𝐴</mi><mn>100</mn></msub><mo>)</mo></mrow><mo>=</mo><mfrac><mn>1</mn><mn>100</mn></mfrac></math><p>Once he has opened box 1, he suddenly has gained new information, which is the number in box 1. There are two cases:</p><p><strong>Case 1:</strong> He has found his number (Success), <math><msub><mi>𝐴</mi><mn>1</mn></msub></math>: Now the probabilities will become:</p><math display="block"><mi>𝑃</mi><mrow><mo>(</mo><mfrac><msub><mi>𝐴</mi><mn>1</mn></msub><msub><mi>𝐴</mi><mn>1</mn></msub></mfrac><mo>)</mo></mrow><mo>=</mo><mfrac><mn>100</mn><mn>100</mn></mfrac><mo>,</mo><mi>𝑃</mi><mrow><mo>(</mo><mfrac><msub><mi>𝐴</mi><mn>2</mn></msub><msub><mi>𝐴</mi><mn>1</mn></msub></mfrac><mo>)</mo></mrow><mo>=</mo><mn>0</mn><mo>,</mo><mi>𝑃</mi><mrow><mo>(</mo><mfrac><msub><mi>𝐴</mi><mn>3</mn></msub><msub><mi>𝐴</mi><mn>1</mn></msub></mfrac><mo>)</mo></mrow><mo>=</mo><mn>0</mn><mo>,</mo><mi>…</mi><mo>,</mo><mi>𝑃</mi><mrow><mo>(</mo><mfrac><msub><mi>𝐴</mi><mn>100</mn></msub><msub><mi>𝐴</mi><mn>1</mn></msub></mfrac><mo>)</mo></mrow><mo>=</mo><mn>0</mn></math><p><strong>Case 2:</strong> He has not found his number, <math><msubsup><mi>𝐴</mi><mn>1</mn><mo>′</mo></msubsup></math>: Now the probabilities will become:</p><math display="block"><mi>𝑃</mi><mrow><mo>(</mo><mfrac><msub><mi>𝐴</mi><mn>1</mn></msub><msubsup><mi>𝐴</mi><mn>1</mn><mo>′</mo></msubsup></mfrac><mo>)</mo></mrow><mo>=</mo><mn>0</mn><mo>,</mo><mi>𝑃</mi><mrow><mo>(</mo><mfrac><msub><mi>𝐴</mi><mn>2</mn></msub><msubsup><mi>𝐴</mi><mn>1</mn><mo>′</mo></msubsup></mfrac><mo>)</mo></mrow><mo>=</mo><mfrac><mn>1</mn><mn>99</mn></mfrac><mo>,</mo><mi>𝑃</mi><mrow><mo>(</mo><mfrac><msub><mi>𝐴</mi><mn>3</mn></msub><msubsup><mi>𝐴</mi><mn>1</mn><mo>′</mo></msubsup></mfrac><mo>)</mo></mrow><mo>=</mo><mfrac><mn>1</mn><mn>99</mn></mfrac><mo>,</mo><mi>…</mi><mo>,</mo><mi>𝑃</mi><mrow><mo>(</mo><mfrac><msub><mi>𝐴</mi><mn>100</mn></msub><msubsup><mi>𝐴</mi><mn>1</mn><mo>′</mo></msubsup></mfrac><mo>)</mo></mrow><mo>=</mo><mfrac><mn>1</mn><mn>99</mn></mfrac></math><p>(He will equally distribute the probabilty in all the remaining boxes)</p><p>So clearly, the probability values <math><msub><mi>𝐴</mi><mi>𝑛</mi></msub></math> are not static but instead dynamic, i.e. they change as per information gained by the player. These are denoted as conditional probabilities. (Incidentally, this concept is key to understanding many famous probability “paradoxes”, like the Monty Hall Problem for example.)</p><p>So, to find the overall probability <math><msub><mi>𝐴</mi><mn>2</mn></msub></math>, we can use the Total Probability theoremn:</p><math display="block"><mtable class="multiline-equation aligned"><mtr><mtd><mi>𝑃</mi><mrow><mo>(</mo><msub><mi>𝐴</mi><mn>2</mn></msub><mo>)</mo></mrow></mtd><mtd><mo form="infix">=</mo><mi>𝑃</mi><mrow><mo>(</mo><mrow><msub><mi>𝐴</mi><mn>1</mn></msub><mo>∩</mo><msub><mi>𝐴</mi><mn>2</mn></msub></mrow><mo>)</mo></mrow><mo>+</mo><mi>𝑃</mi><mrow><mo>(</mo><mrow><msubsup><mi>𝐴</mi><mn>1</mn><mo>′</mo></msubsup><mo>∩</mo><msub><mi>𝐴</mi><mn>2</mn></msub></mrow><mo>)</mo></mrow></mtd></mtr><mtr><mtd></mtd><mtd><mo form="infix">=</mo><mi>𝑃</mi><mrow><mo>(</mo><msub><mi>𝐴</mi><mn>1</mn></msub><mo>)</mo></mrow><mi>𝑃</mi><mrow><mo>(</mo><mfrac><msub><mi>𝐴</mi><mn>2</mn></msub><msub><mi>𝐴</mi><mn>1</mn></msub></mfrac><mo>)</mo></mrow><mo>+</mo><mi>𝑃</mi><mrow><mo>(</mo><msubsup><mi>𝐴</mi><mn>1</mn><mo>′</mo></msubsup><mo>)</mo></mrow><mi>𝑃</mi><mrow><mo>(</mo><mfrac><msub><mi>𝐴</mi><mn>2</mn></msub><msubsup><mi>𝐴</mi><mn>1</mn><mo>′</mo></msubsup></mfrac><mo>)</mo></mrow></mtd></mtr><mtr><mtd></mtd><mtd><mo form="infix">=</mo><mfrac><mn>1</mn><mn>100</mn></mfrac><mo lspace="0.2222222222222222em" rspace="0.2222222222222222em">⋅</mo><mn>0</mn><mo>+</mo><mfrac><mn>99</mn><mn>100</mn></mfrac><mo lspace="0.2222222222222222em" rspace="0.2222222222222222em">⋅</mo><mfrac><mn>1</mn><mn>99</mn></mfrac></mtd></mtr><mtr><mtd></mtd><mtd><mo form="infix">=</mo><mfrac><mn>1</mn><mn>100</mn></mfrac></mtd></mtr></mtable></math><p>Similarly, for <math><msub><mi>𝐴</mi><mn>3</mn></msub></math> we can write</p><math display="block"><mtable class="multiline-equation aligned"><mtr><mtd><mi>𝑃</mi><mrow><mo>(</mo><msub><mi>𝐴</mi><mn>3</mn></msub><mo>)</mo></mrow></mtd><mtd><mo>=</mo></mtd><mtd></mtd><mtd><mi>𝑃</mi><mrow><mo>(</mo><mrow><msub><mi>𝐴</mi><mn>2</mn></msub><mo>∩</mo><msub><mi>𝐴</mi><mn>3</mn></msub></mrow><mo>)</mo></mrow><mo>+</mo><mi>𝑃</mi><mrow><mo>(</mo><mrow><msubsup><mi>𝐴</mi><mn>2</mn><mo>′</mo></msubsup><mo>∩</mo><msub><mi>𝐴</mi><mn>3</mn></msub></mrow><mo>)</mo></mrow></mtd></mtr><mtr><mtd></mtd><mtd><mo>=</mo></mtd><mtd></mtd><mtd><mi>𝑃</mi><mrow><mo>(</mo><mrow><msub><mi>𝐴</mi><mn>1</mn></msub><mo>∩</mo><msub><mi>𝐴</mi><mn>2</mn></msub><mo>∩</mo><msub><mi>𝐴</mi><mn>3</mn></msub></mrow><mo>)</mo></mrow><mo>+</mo><mi>𝑃</mi><mrow><mo>(</mo><mrow><msubsup><mi>𝐴</mi><mn>1</mn><mo>′</mo></msubsup><mo>∩</mo><msub><mi>𝐴</mi><mn>2</mn></msub><mo>∩</mo><msub><mi>𝐴</mi><mn>3</mn></msub></mrow><mo>)</mo></mrow><mo>+</mo><mi>𝑃</mi><mrow><mo>(</mo><mrow><msub><mi>𝐴</mi><mn>1</mn></msub><mo>∩</mo><msubsup><mi>𝐴</mi><mn>2</mn><mo>′</mo></msubsup><mo>∩</mo><msub><mi>𝐴</mi><mn>3</mn></msub></mrow><mo>)</mo></mrow><mo form="infix" rspace="0em">+</mo></mtd></mtr><mtr><mtd></mtd><mtd></mtd><mtd></mtd><mtd><mi>𝑃</mi><mrow><mo>(</mo><mrow><msubsup><mi>𝐴</mi><mn>1</mn><mo>′</mo></msubsup><mo>∩</mo><msubsup><mi>𝐴</mi><mn>2</mn><mo>′</mo></msubsup><mo>∩</mo><msub><mi>𝐴</mi><mn>3</mn></msub></mrow><mo>)</mo></mrow></mtd></mtr></mtable></math><p>These are all the possibilities of <math><msub><mi>𝐴</mi><mn>1</mn></msub></math> and <math><msub><mi>𝐴</mi><mn>2</mn></msub></math>, which might have occured before opening the third box. But, we can clearly see, just like the above case, here the first three terms will become 0. This is because all <math><msub><mi>𝐴</mi><mi>𝑛</mi></msub></math> are disjoint events, and hence they cannot occur simultaneously. So any event of the type <math><msub><mi>𝐴</mi><mi>𝑖</mi></msub><mo>∩</mo><msub><mi>𝐴</mi><mi>𝑗</mi></msub></math> will obviously become an impossible event.</p><p>So, we can simplify to:</p><math display="block"><mtable class="multiline-equation aligned"><mtr><mtd><mi>𝑃</mi><mrow><mo>(</mo><msub><mi>𝐴</mi><mn>1</mn></msub><mo>)</mo></mrow></mtd><mtd><mo form="infix">=</mo><mi>𝑃</mi><mrow><mo>(</mo><msub><mi>𝐴</mi><mn>1</mn></msub><mo>)</mo></mrow></mtd><mtd></mtd><mtd><mo form="infix">=</mo><mi>𝑃</mi><mrow><mo>(</mo><msub><mi>𝐴</mi><mn>1</mn></msub><mo>)</mo></mrow></mtd><mtd></mtd><mtd><mo form="infix">=</mo><mfrac><mn>1</mn><mn>100</mn></mfrac></mtd></mtr><mtr><mtd><mi>𝑃</mi><mrow><mo>(</mo><msub><mi>𝐴</mi><mn>2</mn></msub><mo>)</mo></mrow></mtd><mtd><mo form="infix">=</mo><mi>𝑃</mi><mrow><mo>(</mo><mrow><msubsup><mi>𝐴</mi><mn>1</mn><mo>′</mo></msubsup><mo>∩</mo><msub><mi>𝐴</mi><mn>2</mn></msub></mrow><mo>)</mo></mrow></mtd><mtd></mtd><mtd><mo form="infix">=</mo><mi>𝑃</mi><mrow><mo>(</mo><msubsup><mi>𝐴</mi><mn>1</mn><mo>′</mo></msubsup><mo>)</mo></mrow><mi>𝑃</mi><mrow><mo>(</mo><mfrac><msub><mi>𝐴</mi><mn>2</mn></msub><msubsup><mi>𝐴</mi><mn>1</mn><mo>′</mo></msubsup></mfrac><mo>)</mo></mrow></mtd><mtd></mtd><mtd><mo form="infix">=</mo><mfrac><mn>99</mn><mn>100</mn></mfrac><mo lspace="0.2222222222222222em" rspace="0.2222222222222222em">⋅</mo><mfrac><mn>1</mn><mn>99</mn></mfrac></mtd></mtr><mtr><mtd><mi>𝑃</mi><mrow><mo>(</mo><msub><mi>𝐴</mi><mn>3</mn></msub><mo>)</mo></mrow></mtd><mtd><mo form="infix">=</mo><mi>𝑃</mi><mrow><mo>(</mo><mrow><msubsup><mi>𝐴</mi><mn>1</mn><mo>′</mo></msubsup><mo>∩</mo><msubsup><mi>𝐴</mi><mn>2</mn><mo>′</mo></msubsup><mo>∩</mo><msub><mi>𝐴</mi><mn>3</mn></msub></mrow><mo>)</mo></mrow></mtd><mtd></mtd><mtd><mo form="infix">=</mo><mi>𝑃</mi><mrow><mo>(</mo><msubsup><mi>𝐴</mi><mn>1</mn><mo>′</mo></msubsup><mo>)</mo></mrow><mi>𝑃</mi><mrow><mo>(</mo><mfrac><msubsup><mi>𝐴</mi><mn>2</mn><mo>′</mo></msubsup><msubsup><mi>𝐴</mi><mn>1</mn><mo>′</mo></msubsup></mfrac><mo>)</mo></mrow><mi>𝑃</mi><mrow><mo>(</mo><mfrac><msub><mi>𝐴</mi><mn>3</mn></msub><mrow><msubsup><mi>𝐴</mi><mn>1</mn><mo>′</mo></msubsup><mo>∩</mo><msubsup><mi>𝐴</mi><mn>2</mn><mo>′</mo></msubsup></mrow></mfrac><mo>)</mo></mrow></mtd><mtd></mtd><mtd><mo form="infix">=</mo><mfrac><mn>99</mn><mn>100</mn></mfrac><mo lspace="0.2222222222222222em" rspace="0.2222222222222222em">⋅</mo><mfrac><mn>98</mn><mn>99</mn></mfrac><mo lspace="0.2222222222222222em" rspace="0.2222222222222222em">⋅</mo><mfrac><mn>1</mn><mn>98</mn></mfrac></mtd></mtr><mtr><mtd><mi>𝑃</mi><mrow><mo>(</mo><msub><mi>𝐴</mi><mn>4</mn></msub><mo>)</mo></mrow></mtd><mtd><mo form="infix">=</mo><mi>𝑃</mi><mrow><mo>(</mo><mrow><msubsup><mi>𝐴</mi><mn>1</mn><mo>′</mo></msubsup><mo>∩</mo><msubsup><mi>𝐴</mi><mn>2</mn><mo>′</mo></msubsup><mo>∩</mo><msubsup><mi>𝐴</mi><mn>3</mn><mo>′</mo></msubsup><mo>∩</mo><msub><mi>𝐴</mi><mn>4</mn></msub></mrow><mo>)</mo></mrow></mtd><mtd></mtd><mtd><mo form="infix">=</mo><mi>𝑃</mi><mrow><mo>(</mo><msubsup><mi>𝐴</mi><mn>1</mn><mo>′</mo></msubsup><mo>)</mo></mrow><mi>𝑃</mi><mrow><mo>(</mo><mfrac><msubsup><mi>𝐴</mi><mn>2</mn><mo>′</mo></msubsup><msubsup><mi>𝐴</mi><mn>1</mn><mo>′</mo></msubsup></mfrac><mo>)</mo></mrow><mi>…</mi><mi>𝑃</mi><mrow><mo>(</mo><mfrac><msub><mi>𝐴</mi><mn>4</mn></msub><mrow><msubsup><mi>𝐴</mi><mn>1</mn><mo>′</mo></msubsup><mo>∩</mo><msubsup><mi>𝐴</mi><mn>2</mn><mo>′</mo></msubsup><mo>∩</mo><msubsup><mi>𝐴</mi><mn>3</mn><mo>′</mo></msubsup></mrow></mfrac><mo>)</mo></mrow></mtd><mtd></mtd><mtd><mo form="infix">=</mo><mfrac><mn>99</mn><mn>100</mn></mfrac><mo lspace="0.2222222222222222em" rspace="0.2222222222222222em">⋅</mo><mfrac><mn>98</mn><mn>99</mn></mfrac><mo lspace="0.2222222222222222em" rspace="0.2222222222222222em">⋅</mo><mfrac><mn>97</mn><mn>98</mn></mfrac><mo lspace="0.2222222222222222em" rspace="0.2222222222222222em">⋅</mo><mfrac><mn>1</mn><mn>97</mn></mfrac></mtd></mtr></mtable></math><p>Following the pattern, we can say that <math><msub><mi>𝐴</mi><mi>𝑛</mi></msub><mo>=</mo><mfrac><mn>1</mn><mn>100</mn></mfrac></math>, for every <math><mi>𝑛</mi></math>. (We could’ve directly stated this without doing any calculations, that it is equally likely that he finds his number in any of the boxes, because the order of arrangement is random.)</p><p>Now, this result is obviously not specific for <math><mi>𝑁</mi><mo>=</mo><mn>10</mn></math>, it is true for any <math><mi>𝑁</mi></math>, and all <math><mi>𝑁</mi></math> are equally likely to be picked. So, the final result we will get, is that <math><msub><mi>𝐴</mi><mi>𝑛</mi></msub><mo>=</mo><mfrac><mn>1</mn><mn>100</mn></mfrac></math>, meaning each <math><msub><mi>𝐴</mi><mi>𝑛</mi></msub></math> is equally likely.</p><p>Now since <math><msub><mi>𝐴</mi><mn>1</mn></msub><mo>,</mo><msub><mi>𝐴</mi><mn>2</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>𝐴</mi><mn>50</mn></msub></math> is mutually exclusive, we can write:</p><math display="block"><mtable class="multiline-equation aligned"><mtr><mtd><mi>𝑃</mi><mrow><mo>(</mo><mtext>Success</mtext><mo>)</mo></mrow><mo>=</mo><mfrac><mtext>Favourable</mtext><mtext>Total</mtext></mfrac></mtd><mtd><mo form="infix">=</mo><mfrac><mrow><mi>𝑃</mi><mrow><mo>(</mo><mrow><msub><mi>𝐴</mi><mn>1</mn></msub><mo>∪</mo><msub><mi>𝐴</mi><mn>2</mn></msub><mo>∪</mo><msub><mi>𝐴</mi><mn>3</mn></msub><mo>∪</mo><msub><mi>𝐴</mi><mn>4</mn></msub><mo>∪</mo><mi>…</mi><mo>∪</mo><msub><mi>𝐴</mi><mn>50</mn></msub></mrow><mo>)</mo></mrow></mrow><mn>1</mn></mfrac></mtd></mtr><mtr><mtd></mtd><mtd><mo form="infix">=</mo><mn>50</mn><mo lspace="0.2222222222222222em" rspace="0.2222222222222222em">×</mo><mfrac><mn>1</mn><mn>100</mn></mfrac><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac></mtd></mtr></mtable></math></div></main><footer id="footer"></footer><script>document.getElementById('footer').innerHTML = `  <div class="contain">
-    <a href="https://github.com/dipamsen">
-      <span>
-        @dipamsen
-        <svg class="github-icon" viewBox="0 0 24 24" fill="currentColor">
-          <path
-            d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"
-          />
-        </svg>
-      </span>
-    </a>
-    <p style="color: #545454; margin: 0">
-      stuff about programming, math and more
-    </p></span>
-  </div>`</script></body></html>
+    <footer>
+      <div class="contain">
+        <a href="https://github.com/dipamsen" target="_blank" rel="noopener noreferrer" class="footer-github">
+          <svg class="github-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path
+              d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"
+            />
+          </svg>
+          <span>@dipamsen</span>
+        </a>
+        <p class="footer-tagline">stuff about programming, math and more</p>
+      </div>
+    </footer>
+  </body>
+</html>

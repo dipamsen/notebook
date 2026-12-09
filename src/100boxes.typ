@@ -1,15 +1,11 @@
-#import "@preview/showybox:2.0.3": showybox as sb
-#import "../template.typ": blog-post, polyfill-html, boxed
+#import "../template.typ": blog-post, callout, boxed
 
 #show: blog-post.with(
   title: "100 Boxes",
   date: datetime(day: 19, month: 2, year: 2024),
 )
 
-#let showybox = (..args) => polyfill-html(block: true, class: "showybox")(block(width: 500pt, sb(..args)))
-
-
-#showybox[A man have been given a random number from 1-100 and then sent to a room having 100 boxes containing a random number. He can check maximum of 50 boxes to find his number. What is the probability that he will find his number?]
+#callout[A man have been given a random number from 1-100 and then sent to a room having 100 boxes containing a random number. He can check maximum of 50 boxes to find his number. What is the probability that he will find his number?]
 
 
 _Intuitively, the answer to this question is $1/2$, this article tries to mathematically arrive to the answer by using Conditional Probabilities and the Total Probability Theorem. [Disclaimer: This is a very overcomplicated way to arrive to the result.]_
