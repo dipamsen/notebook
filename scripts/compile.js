@@ -62,12 +62,45 @@ function needsRebuild(srcPath, outPath, sharedMtime, force) {
   return Math.max(srcMtime, sharedMtime) > outMtime;
 }
 
+function wrapBlockMath(html) {
+  let out = "";
+  let i = 0;
+  let depth = 0;
+  let inTopBlock = false;
+  const tagRe = /<(\/)?math\b([^>]*)>/gi;
+
+  for (const m of html.matchAll(tagRe)) {
+    const isClose = Boolean(m[1]);
+    const attrs = m[2] || "";
+    const start = m.index;
+    const end = start + m[0].length;
+
+    if (!isClose) {
+      if (depth === 0 && /\bdisplay\s*=\s*"block"/i.test(attrs)) {
+        out += html.slice(i, start) + '<div class="math-block">' + m[0];
+        i = end;
+        inTopBlock = true;
+      }
+      depth++;
+    } else {
+      depth = Math.max(0, depth - 1);
+      if (depth === 0 && inTopBlock) {
+        out += html.slice(i, end) + "</div>";
+        i = end;
+        inTopBlock = false;
+      }
+    }
+  }
+  out += html.slice(i);
+  return out;
+}
+
 function wrapHtml(rawTypstHtml, page, site, postTemplate) {
   const headMatch = rawTypstHtml.match(/<head>([\s\S]*?)<\/head>/i);
   const bodyMatch = rawTypstHtml.match(/<body>([\s\S]*?)<\/body>/i);
 
   const headContent = headMatch ? headMatch[1] : "";
-  const bodyContent = bodyMatch ? bodyMatch[1] : rawTypstHtml;
+  const bodyContent = wrapBlockMath(bodyMatch ? bodyMatch[1] : rawTypstHtml);
 
   const styles = (headContent.match(/<style[\s\S]*?<\/style>/gi) || []).join("\n    ");
   const formattedDate = dateFmt.format(new Date(page.date + "T00:00:00"));
