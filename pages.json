@@ -34,5 +34,12 @@
     "path": "markov",
     "date": "2026-05-08",
     "pdf": false
+  },
+  {
+    "title": "The perceptron, and beyond",
+    "description": "A story about the humble perceptron, and how it laid the foundations for modern deep learning.",
+    "path": "perceptron",
+    "date": "2026-12-10",
+    "pdf": false
   }
 ]

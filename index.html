@@ -49,7 +49,7 @@
           const h2 = document.createElement("h2");
           const a = document.createElement("a");
           a.classList.add("post-link");
-          a.href = isPdfOnly ? `page/${post.path}.pdf` : `page/${post.path}.html`;
+          a.href = isPdfOnly ? `page/${post.path}.pdf` : `page/${post.path}`;
           a.textContent = post.title;
           h2.appendChild(a);
 

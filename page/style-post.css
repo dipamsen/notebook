@@ -192,6 +192,8 @@ h1 {
 /* Prose */
 .content p {
   margin: 1.15rem 0;
+  text-align: justify;
+  hyphens: none;
 }
 
 .content strong {
@@ -240,6 +242,8 @@ a {
 .content li {
   margin: 0.4rem 0;
   padding-left: 0.2rem;
+  text-align: justify;
+  hyphens: none;
 }
 
 .content li::marker {
@@ -672,6 +676,11 @@ footer .contain {
   .post-header {
     padding-bottom: 1.4rem;
     margin-bottom: 1.85rem;
+  }
+
+  .content p,
+  .content li {
+    text-align: left;
   }
 
   .content .zebraw-code-block {

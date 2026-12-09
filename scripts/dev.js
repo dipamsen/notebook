@@ -176,7 +176,14 @@ function startHtmlDevServer(focusSlug) {
     }
 
     const rel = urlPath === "/" ? "index.html" : urlPath.replace(/^\/+/, "");
-    const filePath = path.resolve(ROOT, rel);
+    let filePath = path.resolve(ROOT, rel);
+
+    if (filePath.startsWith(ROOT) && (!fs.existsSync(filePath) || !fs.statSync(filePath).isFile())) {
+      const htmlFallback = `${filePath}.html`;
+      if (fs.existsSync(htmlFallback) && fs.statSync(htmlFallback).isFile()) {
+        filePath = htmlFallback;
+      }
+    }
 
     if (!filePath.startsWith(ROOT) || !fs.existsSync(filePath) || !fs.statSync(filePath).isFile()) {
       res.writeHead(404, { "Content-Type": "text/plain" });
@@ -203,7 +210,7 @@ function startHtmlDevServer(focusSlug) {
 
   server.listen(port, "127.0.0.1", async () => {
     const previewUrl = focusSlug
-      ? `http://localhost:${port}/page/${focusSlug}.html`
+      ? `http://localhost:${port}/page/${focusSlug}`
       : `http://localhost:${port}/`;
     console.log(`Dev server running at http://localhost:${port}/`);
     if (focusSlug) {
