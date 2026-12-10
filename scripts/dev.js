@@ -1,10 +1,12 @@
 import fs from "fs";
 import http from "http";
+import os from "os";
 import path from "path";
 import { spawn } from "child_process";
 import { ROOT, compilePostHtml, loadConfig } from "./compile.js";
 
 const args = process.argv.slice(2);
+const exposeHost = args.includes("--host");
 
 // PDF live watch mode: `npm run watch:pdf -- <slug>`
 if (args.includes("--pdf")) {
@@ -36,10 +38,22 @@ if (args.includes("--pdf")) {
   );
   child.on("exit", (code) => process.exit(code ?? 0));
 } else {
-  startHtmlDevServer(args.find((a) => !a.startsWith("-")));
+  startHtmlDevServer(args.find((a) => !a.startsWith("-")), exposeHost);
 }
 
-function startHtmlDevServer(focusSlug) {
+function getLanIps() {
+  const ips = [];
+  for (const nets of Object.values(os.networkInterfaces())) {
+    for (const net of nets || []) {
+      if (net.family === "IPv4" && !net.internal) {
+        ips.push(net.address);
+      }
+    }
+  }
+  return ips;
+}
+
+function startHtmlDevServer(focusSlug, expose = false) {
   const port = Number(process.env.PORT) || 3000;
   const clients = new Set();
 
@@ -208,13 +222,17 @@ function startHtmlDevServer(focusSlug) {
     }
   });
 
-  server.listen(port, "127.0.0.1", async () => {
-    const previewUrl = focusSlug
-      ? `http://localhost:${port}/page/${focusSlug}`
-      : `http://localhost:${port}/`;
-    console.log(`Dev server running at http://localhost:${port}/`);
+  const bindHost = expose ? "0.0.0.0" : "127.0.0.1";
+  server.listen(port, bindHost, async () => {
+    const suffix = focusSlug ? `/page/${focusSlug}` : "/";
+    console.log(`Dev server running at http://localhost:${port}${suffix}`);
+    if (expose) {
+      for (const ip of getLanIps()) {
+        console.log(`  Network: http://${ip}:${port}${suffix}`);
+      }
+    }
     if (focusSlug) {
-      console.log(`Watching src/${focusSlug}.typ -> ${previewUrl}`);
+      console.log(`Watching src/${focusSlug}.typ...`);
       await rebuild([focusSlug]);
     } else {
       console.log("Watching src/, lib/, templates/, and stylesheets for changes...");

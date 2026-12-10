@@ -9,17 +9,15 @@
 
 /// Universal escape hatch: renders `body` via Typst's paged layout into an inline SVG
 /// in HTML export, and passes it straight through in PDF export.
-/// Use `invert: true` for third-party light-only widgets (e.g. showybox).
-#let frame(body, block: true, class: "", fix-color: true, invert: false) = context {
+#let frame(body, block: true, class: "", fix-color: true) = context {
   if target() == "html" {
     let classes = (
       if class != "" { class },
       if block { "frame-block" } else { "frame-inline" },
-      if invert { "frame-invert" },
     ).filter(c => c != none).join(" ")
 
     let render = if block { _div-frame } else { _span-frame }
-    set text(fill: theme.fg) if fix-color and not invert
+    set text(fill: theme.fg) if fix-color
     render(attrs: ("class": classes), body)
   } else {
     body
@@ -27,8 +25,8 @@
 }
 
 /// Curried version of `frame` suitable for `#show` rules (backwards-compatible with `polyfill-html`).
-#let polyfill-html(block: true, class: "", fix-color: true, invert: false) = it => {
-  frame(it, block: block, class: class, fix-color: fix-color, invert: invert)
+#let polyfill-html(block: true, class: "", fix-color: true) = it => {
+  frame(it, block: block, class: class, fix-color: fix-color)
 }
 
 /// Highlighted inline/display box (works in both math and prose).
@@ -55,9 +53,9 @@
   } else {
     block(
       fill: theme.surface,
-      stroke: (left: 2.5pt + theme.accent.darken(25%)),
+      stroke: 0.6pt + theme.border,
       inset: (x: 1.1em, y: 0.9em),
-      radius: (right: 3pt),
+      radius: 3pt,
       width: 100%,
       {
         if title != none {

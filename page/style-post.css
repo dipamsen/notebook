@@ -38,6 +38,17 @@
   font-display: swap;
 }
 
+@font-face {
+  font-family: "STIX Two Math";
+  src:
+    local("STIX Two Math"),
+    url("https://cdn.jsdelivr.net/gh/stipub/stixfonts@v2.11/fonts/static_otf_woff2/STIXTwoMath-Regular.woff2")
+      format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
   color-scheme: dark;
   --bg: #0b0d10;
@@ -63,8 +74,6 @@
 *,
 *::before,
 *::after {
-  margin: 0;
-  padding: 0;
   box-sizing: border-box;
 }
 
@@ -80,6 +89,7 @@ body {
 }
 
 body {
+  margin: 0;
   font-family: var(--font-sans);
   background-color: var(--bg);
   color: var(--text-body);
@@ -128,8 +138,7 @@ main.container {
 }
 
 .declare .nav-pdf {
-  font-family: var(--font-mono);
-  font-size: 0.8rem;
+  font-size: 0.88rem;
 }
 
 .declare .icon {
@@ -155,8 +164,7 @@ h1 {
 }
 
 .date {
-  font-family: var(--font-mono);
-  font-size: 0.82rem;
+  font-size: 0.9rem;
   color: var(--text-muted);
   font-variant-numeric: tabular-nums;
 }
@@ -293,6 +301,7 @@ pre {
 /* MathML */
 math {
   font-family: "STIX Two Math", "Cambria Math", "Latin Modern Math", math;
+  line-height: normal;
 }
 
 .content .math-block {
@@ -369,13 +378,6 @@ svg {
 .content .frame-inline {
   display: inline-block;
   vertical-align: middle;
-}
-
-/* Opt-in dark-mode inversion for third-party light-only Typst widgets */
-.frame-invert svg,
-.showybox svg {
-  filter: invert(0.925) hue-rotate(180deg);
-  border-radius: 6px;
 }
 
 /* Tables */
@@ -468,9 +470,8 @@ svg {
 .callout,
 .boxed-content {
   background: var(--bg-elevated);
-  border: 1px solid var(--border);
-  border-left: 2px solid var(--accent);
-  padding: 1.1rem 1.3rem;
+  border: 1px solid var(--border-strong);
+  padding: 1.15rem 1.35rem;
   border-radius: 6px;
   margin: 1.65rem 0;
   color: var(--text-body);
@@ -501,8 +502,7 @@ svg {
 
 /* Native Typst HTML Footnotes */
 .content a[role="doc-noteref"] {
-  font-family: var(--font-mono);
-  font-size: 0.78em;
+  font-size: 0.8em;
   text-decoration: none;
   padding: 0 0.15em;
 }
@@ -529,8 +529,7 @@ svg {
 }
 
 .content section[role="doc-endnotes"] sup[role="doc-backlink"] {
-  font-family: var(--font-mono);
-  font-size: 0.8em;
+  font-size: 0.82em;
   line-height: 1.65;
   flex-shrink: 0;
 }
@@ -641,8 +640,7 @@ footer .contain {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  font-family: var(--font-mono);
-  font-size: 0.84rem;
+  font-size: 0.88rem;
   color: var(--text-muted);
   text-decoration: none;
   transition: color 0.15s ease;

@@ -46,7 +46,6 @@
   --accent-soft: rgba(62, 207, 142, 0.12);
 
   --font-sans: "Figtree", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
 
 *,
@@ -151,8 +150,7 @@ h1 {
 }
 
 .date {
-  font-family: var(--font-mono);
-  font-size: 0.8rem;
+  font-size: 0.88rem;
   color: var(--text-muted);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
@@ -171,8 +169,7 @@ h1 {
   display: inline-flex;
   align-items: center;
   gap: 0.25rem;
-  font-family: var(--font-mono);
-  font-size: 0.76rem;
+  font-size: 0.82rem;
   font-weight: 400;
   color: var(--text-muted);
   text-decoration: none;
@@ -217,8 +214,7 @@ footer .contain {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  font-family: var(--font-mono);
-  font-size: 0.84rem;
+  font-size: 0.88rem;
   color: var(--text-muted);
   text-decoration: none;
   transition: color 0.15s ease;
