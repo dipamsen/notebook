@@ -33,26 +33,26 @@
 :root {
   color-scheme: dark;
   --bg: #0b0d10;
+  --row-hover: rgba(255, 255, 255, 0.028);
   --border: rgba(255, 255, 255, 0.08);
   --border-subtle: rgba(255, 255, 255, 0.06);
 
-  --text-primary: #edf0f5;
-  --text-body: #c4cad4;
-  --text-secondary: #8b95a5;
-  --text-muted: #626c7c;
+  --text-primary: #f5f7fb;
+  --text-body: #d4dae3;
+  --text-secondary: #98a2b3;
+  --text-muted: #7e899b;
 
   --accent: #3ecf8e;
   --accent-hover: #6be0ab;
   --accent-soft: rgba(62, 207, 142, 0.12);
 
+  --content-width: 650px;
   --font-sans: "Figtree", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 }
 
 *,
 *::before,
 *::after {
-  margin: 0;
-  padding: 0;
   box-sizing: border-box;
 }
 
@@ -62,6 +62,7 @@ html {
 }
 
 body {
+  margin: 0;
   font-family: var(--font-sans);
   background-color: var(--bg);
   color: var(--text-body);
@@ -77,9 +78,15 @@ body {
   color: var(--accent-hover);
 }
 
+a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
 main {
   width: 100%;
-  max-width: 720px;
+  max-width: calc(var(--content-width) + 3rem);
   margin: 0 auto;
   padding: 4.5rem 1.5rem 3.5rem;
   flex: 1;
@@ -92,15 +99,16 @@ main {
 }
 
 h1 {
+  margin: 0 0 0.45rem;
   font-size: clamp(1.65rem, 4vw, 2rem);
   font-weight: 700;
   letter-spacing: -0.025em;
   line-height: 1.2;
   color: var(--text-primary);
-  margin-bottom: 0.45rem;
 }
 
 .subtitle {
+  margin: 0;
   font-size: 1rem;
   color: var(--text-secondary);
 }
@@ -111,12 +119,25 @@ h1 {
 }
 
 .post {
-  padding: 1.65rem 0;
-  border-bottom: 1px solid var(--border-subtle);
+  position: relative;
+  margin: 0 -0.85rem;
+  padding: 1.55rem 0.85rem;
+  border-radius: 8px;
+  transition: background-color 0.15s ease;
 }
 
-.post:last-child {
-  border-bottom: none;
+.post + .post::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0.85rem;
+  right: 0.85rem;
+  height: 1px;
+  background: var(--border-subtle);
+}
+
+.post:hover {
+  background-color: var(--row-hover);
 }
 
 .post-top {
@@ -124,13 +145,14 @@ h1 {
   align-items: baseline;
   justify-content: space-between;
   gap: 1.25rem;
-  margin-bottom: 0.45rem;
+  margin-bottom: 0.4rem;
 }
 
 .post h2 {
-  font-size: 1.18rem;
+  margin: 0;
+  font-size: 1.24rem;
   font-weight: 600;
-  letter-spacing: -0.015em;
+  letter-spacing: -0.018em;
   line-height: 1.35;
   display: flex;
   flex-wrap: wrap;
@@ -145,8 +167,25 @@ h1 {
   transition: color 0.15s ease;
 }
 
-.post-link:hover {
+.post-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 8px;
+  z-index: 1;
+}
+
+.post:hover .post-link {
   color: var(--accent);
+}
+
+.post-link:focus-visible {
+  outline: none;
+}
+
+.post-link:focus-visible::after {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }
 
 .date {
@@ -158,7 +197,8 @@ h1 {
 }
 
 .description {
-  font-size: 0.96rem;
+  margin: 0;
+  font-size: 0.94rem;
   line-height: 1.6;
   color: var(--text-secondary);
   max-width: 60ch;
@@ -166,9 +206,14 @@ h1 {
 
 /* Quiet PDF Link / Tag */
 .pdf {
+  position: relative;
+  z-index: 2;
   display: inline-flex;
   align-items: center;
   gap: 0.25rem;
+  padding: 0.2rem 0.4rem;
+  margin: -0.2rem -0.4rem;
+  border-radius: 4px;
   font-size: 0.82rem;
   font-weight: 400;
   color: var(--text-muted);
@@ -180,13 +225,18 @@ a.pdf:hover {
   color: var(--text-primary);
 }
 
+.pdf-static {
+  pointer-events: none;
+}
+
 .icon {
   width: 0.85em;
   height: 0.85em;
   flex-shrink: 0;
 }
 
-.github-icon {
+.github-icon,
+.rss-icon {
   width: 1rem;
   height: 1rem;
   flex-shrink: 0;
@@ -199,7 +249,7 @@ footer {
 }
 
 footer .contain {
-  max-width: 720px;
+  max-width: var(--content-width);
   margin: 0 auto;
   padding-top: 1.5rem;
   border-top: 1px solid var(--border);
@@ -210,21 +260,30 @@ footer .contain {
   font-size: 0.88rem;
 }
 
-.footer-github {
+.footer-links {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.footer-github,
+.footer-rss {
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
+  gap: 0.45rem;
   font-size: 0.88rem;
   color: var(--text-muted);
   text-decoration: none;
   transition: color 0.15s ease;
 }
 
-.footer-github:hover {
+.footer-github:hover,
+.footer-rss:hover {
   color: var(--text-primary);
 }
 
 .footer-credit {
+  margin: 0;
   color: var(--text-muted);
   font-size: 0.86rem;
 }
@@ -244,6 +303,20 @@ a.typst:hover {
     padding: 2.75rem 1.2rem 2.5rem;
   }
 
+  footer {
+    padding: 0 1.2rem 2.5rem;
+  }
+
+  .post {
+    margin: 0 -0.6rem;
+    padding: 1.35rem 0.6rem;
+  }
+
+  .post + .post::before {
+    left: 0.6rem;
+    right: 0.6rem;
+  }
+
   .post-top {
     flex-direction: column;
     gap: 0.25rem;
@@ -251,7 +324,7 @@ a.typst:hover {
 
   .date {
     order: -1;
-    font-size: 0.78rem;
+    font-size: 0.84rem;
   }
 
   footer .contain {

@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Dipam&apos;s Notebook</title>
+    <link>https://dipamsen.github.io/notebook/</link>
+    <description>stuff about programming, math and more</description>
+    <language>en</language>
+    <atom:link href="https://dipamsen.github.io/notebook/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>The perceptron, and beyond</title>
+      <link>https://dipamsen.github.io/notebook/page/perceptron</link>
+      <guid isPermaLink="true">https://dipamsen.github.io/notebook/page/perceptron</guid>
+      <pubDate>Thu, 10 Dec 2026 00:00:00 GMT</pubDate>
+      <description>A story about the humble perceptron, and how it laid the foundations for modern deep learning.</description>
+    </item>
+    <item>
+      <title>Markov Chains and Dynamic Programming</title>
+      <link>https://dipamsen.github.io/notebook/page/markov</link>
+      <guid isPermaLink="true">https://dipamsen.github.io/notebook/page/markov</guid>
+      <pubDate>Fri, 08 May 2026 00:00:00 GMT</pubDate>
+      <description>Solving some probability problems using Markov chains and dynamic programming.</description>
+    </item>
+    <item>
+      <title>Regular Expressions: From theory to practice</title>
+      <link>https://dipamsen.github.io/notebook/page/regex</link>
+      <guid isPermaLink="true">https://dipamsen.github.io/notebook/page/regex</guid>
+      <pubDate>Mon, 30 Jun 2025 00:00:00 GMT</pubDate>
+      <description>A deep dive into regular expressions, their underlying theory, and their implementation.</description>
+    </item>
+    <item>
+      <title>Frost Diagrams</title>
+      <link>https://dipamsen.github.io/notebook/page/frost-diagrams.pdf</link>
+      <guid isPermaLink="true">https://dipamsen.github.io/notebook/page/frost-diagrams.pdf</guid>
+      <pubDate>Fri, 07 Mar 2025 00:00:00 GMT</pubDate>
+      <description>Understanding redox behaviour of different species using Frost diagrams.</description>
+    </item>
+    <item>
+      <title>Elastic Collisions</title>
+      <link>https://dipamsen.github.io/notebook/page/collisions</link>
+      <guid isPermaLink="true">https://dipamsen.github.io/notebook/page/collisions</guid>
+      <pubDate>Fri, 31 May 2024 00:00:00 GMT</pubDate>
+      <description>Solutions to one and two dimensional elastic collisions of spheres.</description>
+    </item>
+    <item>
+      <title>100 Boxes</title>
+      <link>https://dipamsen.github.io/notebook/page/100boxes</link>
+      <guid isPermaLink="true">https://dipamsen.github.io/notebook/page/100boxes</guid>
+      <pubDate>Mon, 19 Feb 2024 00:00:00 GMT</pubDate>
+      <description>Overcomplicating simple probability results by using conditional probabilities and the total probability theorem.</description>
+    </item>
+  </channel>
+</rss>

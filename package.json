@@ -4,6 +4,7 @@
   "description": "stuff about programming, math and more",
   "type": "module",
   "scripts": {
+    "new": "node scripts/new.js",
     "compile": "node scripts/compile.js",
     "dev": "node scripts/dev.js",
     "watch:pdf": "node scripts/dev.js --pdf",

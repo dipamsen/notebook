@@ -13,6 +13,7 @@ Typst-powered blogging site. Uses Typst HTML export to generate static HTML page
 
 ## Commands
 
+- `npm run new -- <slug>` — scaffold a new post in `src/` and add it to `pages.json` (interactive if run without arguments; supports `--title`, `--desc`, `--pdf`, `--draft`)
 - `npm run dev` — local dev server (`http://localhost:3000`) with live rebuild & browser auto-reload
 - `npm run compile` — incremental parallel build (`-- --force` for full rebuild, or `-- <slug>` for one post)
 - `npm run watch:pdf -- <slug>` — live PDF watch via `typst watch`

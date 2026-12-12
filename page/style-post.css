@@ -58,15 +58,16 @@
   --border: rgba(255, 255, 255, 0.08);
   --border-strong: rgba(255, 255, 255, 0.13);
 
-  --text-primary: #edf0f5;
-  --text-body: #c4cad4;
-  --text-secondary: #8b95a5;
-  --text-muted: #626c7c;
+  --text-primary: #f5f7fb;
+  --text-body: #d4dae3;
+  --text-secondary: #98a2b3;
+  --text-muted: #7e899b;
 
   --accent: #3ecf8e;
   --accent-hover: #6be0ab;
   --accent-soft: rgba(62, 207, 142, 0.12);
 
+  --content-width: 650px;
   --font-sans: "Figtree", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
@@ -105,8 +106,14 @@ body {
   color: var(--accent-hover);
 }
 
+a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
 main.container {
-  max-width: 720px;
+  max-width: calc(var(--content-width) + 3rem);
   width: 100%;
   margin: 0 auto;
   padding: 3rem 1.5rem 4rem;
@@ -200,8 +207,6 @@ h1 {
 /* Prose */
 .content p {
   margin: 1.15rem 0;
-  text-align: justify;
-  hyphens: none;
 }
 
 .content strong {
@@ -250,8 +255,6 @@ a {
 .content li {
   margin: 0.4rem 0;
   padding-left: 0.2rem;
-  text-align: justify;
-  hyphens: none;
 }
 
 .content li::marker {
@@ -625,7 +628,7 @@ footer {
 }
 
 footer .contain {
-  max-width: 720px;
+  max-width: var(--content-width);
   margin: 0 auto;
   padding-top: 1.5rem;
   border-top: 1px solid var(--border);
@@ -633,7 +636,6 @@ footer .contain {
   justify-content: space-between;
   align-items: center;
   gap: 1rem;
-  font-size: 0.88rem;
 }
 
 .footer-github {
@@ -672,6 +674,10 @@ footer .contain {
     padding: 1.85rem 1.2rem 3rem;
   }
 
+  footer {
+    padding: 0 1.2rem 2.5rem;
+  }
+
   .declare {
     margin-bottom: 1.75rem;
   }
@@ -679,11 +685,6 @@ footer .contain {
   .post-header {
     padding-bottom: 1.4rem;
     margin-bottom: 1.85rem;
-  }
-
-  .content p,
-  .content li {
-    text-align: left;
   }
 
   .content .math-block > math {

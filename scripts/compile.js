@@ -38,7 +38,13 @@ function escapeHtml(str = "") {
 }
 
 function getSharedDepsMtime() {
-  const paths = ["site.json", "pages.json", "template.typ", "templates/post.html"];
+  const paths = [
+    "site.json",
+    "pages.json",
+    "template.typ",
+    "templates/post.html",
+    "scripts/compile.js",
+  ];
   const libDir = path.join(ROOT, "lib");
   if (fs.existsSync(libDir)) {
     for (const file of fs.readdirSync(libDir)) {
@@ -95,6 +101,66 @@ function wrapBlockMath(html) {
   return out;
 }
 
+function escapeXml(str = "") {
+  return String(str)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&apos;");
+}
+
+function getBaseUrl(site) {
+  return (site.url || "").replace(/\/+$/, "");
+}
+
+function getPostUrl(page, site) {
+  const base = getBaseUrl(site);
+  const isPdfOnly = page.pdf && page.html === false;
+  const suffix = isPdfOnly ? `page/${encodeURIComponent(page.path)}.pdf` : `page/${encodeURIComponent(page.path)}`;
+  return base ? `${base}/${suffix}` : suffix;
+}
+
+export function generateRssFeed(config = loadConfig()) {
+  const { pages, site } = config;
+  const baseUrl = getBaseUrl(site);
+  const feedUrl = `${baseUrl}/feed.xml`;
+  const visible = pages
+    .filter((p) => !p.hidden)
+    .slice()
+    .sort((a, b) => b.date.localeCompare(a.date));
+
+  const items = visible
+    .map((page) => {
+      const link = getPostUrl(page, site);
+      const pubDate = new Date(page.date + "T00:00:00Z").toUTCString();
+      return `    <item>
+      <title>${escapeXml(page.title)}</title>
+      <link>${escapeXml(link)}</link>
+      <guid isPermaLink="true">${escapeXml(link)}</guid>
+      <pubDate>${pubDate}</pubDate>
+      <description>${escapeXml(page.description || "")}</description>
+    </item>`;
+    })
+    .join("\n");
+
+  const rss = `<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>${escapeXml(site.title)}</title>
+    <link>${escapeXml(baseUrl)}/</link>
+    <description>${escapeXml(site.subtitle)}</description>
+    <language>en</language>
+    <atom:link href="${escapeXml(feedUrl)}" rel="self" type="application/rss+xml" />
+${items}
+  </channel>
+</rss>
+`;
+
+  fs.writeFileSync(path.join(ROOT, "feed.xml"), rss, "utf8");
+  console.log("Generated feed.xml");
+}
+
 function wrapHtml(rawTypstHtml, page, site, postTemplate) {
   const headMatch = rawTypstHtml.match(/<head>([\s\S]*?)<\/head>/i);
   const bodyMatch = rawTypstHtml.match(/<body>([\s\S]*?)<\/body>/i);
@@ -104,13 +170,28 @@ function wrapHtml(rawTypstHtml, page, site, postTemplate) {
 
   const styles = (headContent.match(/<style[\s\S]*?<\/style>/gi) || []).join("\n    ");
   const formattedDate = dateFmt.format(new Date(page.date + "T00:00:00"));
+  const canonicalUrl = getPostUrl(page, site);
   const pdfLink = page.pdf
-    ? `<a href="${encodeURIComponent(page.path)}.pdf" class="nav-pdf" title="Download PDF">${pdfNavIcon}<span>pdf</span></a>`
+    ? `<a href="${encodeURIComponent(page.path)}.pdf" class="nav-pdf" title="Download PDF" aria-label="Open PDF version of ${escapeHtml(page.title)}">${pdfNavIcon}<span>pdf</span></a>`
+    : "";
+
+  const baseUrl = getBaseUrl(site);
+  const imageUrl = page.image
+    ? /^https?:\/\//i.test(page.image)
+      ? page.image
+      : `${baseUrl}/${page.image.replace(/^\/+/, "")}`
+    : "";
+  const twitterCard = imageUrl ? "summary_large_image" : "summary";
+  const socialImageTags = imageUrl
+    ? `\n    <meta property="og:image" content="${escapeHtml(imageUrl)}" />\n    <meta name="twitter:image" content="${escapeHtml(imageUrl)}" />`
     : "";
 
   const replacements = {
     "{{title}}": escapeHtml(page.title),
     "{{description}}": escapeHtml(page.description || ""),
+    "{{canonicalUrl}}": escapeHtml(canonicalUrl),
+    "{{twitterCard}}": twitterCard,
+    "{{socialImageTags}}": socialImageTags,
     "{{siteTitle}}": escapeHtml(site.title),
     "{{siteSubtitle}}": escapeHtml(site.subtitle),
     "{{github}}": escapeHtml(site.github),
@@ -222,6 +303,8 @@ export async function compileAll({ force = false, slugs = [] } = {}) {
       await Promise.all(tasks);
     }),
   );
+
+  generateRssFeed(config);
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
