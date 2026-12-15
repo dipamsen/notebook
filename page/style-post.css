@@ -237,6 +237,11 @@ a {
   text-decoration-color: var(--accent-hover);
 }
 
+.content a strong,
+.content a em {
+  color: inherit;
+}
+
 /* Lists */
 .content ul,
 .content ol {
@@ -281,6 +286,11 @@ pre {
   white-space: break-spaces;
 }
 
+.content a code {
+  color: inherit;
+}
+
+.content > pre,
 .content :not(.expressive-code) > pre {
   background: var(--bg-elevated);
   border: 1px solid var(--border);
@@ -293,12 +303,78 @@ pre {
   color: #dce3ee;
 }
 
+.content > pre code,
 .content :not(.expressive-code) > pre code {
   background: transparent;
   border: none;
   padding: 0;
   font-size: inherit;
   color: inherit;
+}
+
+.content pre code[data-lang="log"],
+.content pre code[data-lang="txt"] {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: 0.82rem;
+  line-height: 1.55;
+}
+
+/* Terminal / Log Output Blocks */
+.content .terminal {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  margin: 1.6rem 0;
+  overflow: hidden;
+}
+
+.content .terminal-header {
+  padding: 0.5rem 1.1rem;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  border-bottom: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.content .terminal > pre.terminal-body {
+  margin: 0;
+  padding: 0.75rem 0;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  overflow-x: visible;
+  font-size: 0.8rem;
+  line-height: 1.55;
+  color: #cfd6e2;
+}
+
+.content .terminal-line {
+  display: block;
+  padding: 0.2rem 1.1rem;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.content .terminal-hl {
+  background: rgba(62, 207, 142, 0.11);
+  color: var(--text-primary);
+}
+
+.content .terminal-error {
+  background: rgba(244, 114, 132, 0.13);
+  color: #ffd6dc;
+}
+
+.content .terminal em {
+  color: #aeb8c9;
+}
+
+.content .terminal-prompt {
+  color: var(--accent);
+  user-select: none;
+  -webkit-user-select: none;
 }
 
 /* MathML */
@@ -358,14 +434,21 @@ svg {
   overflow-x: auto;
 }
 
+/* Raster screenshots only: SVG diagrams stay frameless on the page */
+.content figure img {
+  display: block;
+  border: 1px solid var(--border-strong);
+  border-radius: 6px;
+}
+
 .content figure .frame-block {
   margin: 0;
 }
 
 .content figure figcaption {
   font-size: 0.88rem;
-  color: var(--text-secondary);
-  margin-top: 0.85rem;
+  color: var(--text-muted);
+  margin-top: 0.7rem;
   text-align: center;
   line-height: 1.5;
   max-width: 56ch;

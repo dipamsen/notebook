@@ -70,6 +70,129 @@
 /// Backwards-compatible alias for `callout`.
 #let boxed-content = callout
 
+/// Applies a text color in both HTML and PDF exports.
+#let colored(col, body) = context {
+  if target() == "html" {
+    html.elem("span", body, attrs: ("style": "color: " + col.to-hex()))
+  } else {
+    text(fill: col, body)
+  }
+}
+
+#let _extract-raw-text(body) = {
+  if type(body) == str {
+    body
+  } else if body.func() == raw {
+    body.text
+  } else if body.has("children") {
+    let found = body.children.find(c => c.func() == raw)
+    if found != none { found.text } else { "" }
+  } else {
+    ""
+  }
+}
+
+/// Terminal / log output block with soft-wrapping, optional header title,
+/// optional per-line formatter (`format: line => ...`),
+/// and 1-indexed line highlighting (`highlight` for subtle accent, `error` for error tint).
+#let terminal(body, title: none, highlight: (), error: (), format: line => line) = context {
+  let raw-text = _extract-raw-text(body).trim("\n", repeat: false)
+  let lines = raw-text.split("\n")
+
+  if target() == "html" {
+    let line-elems = for (i, line) in lines.enumerate() {
+      let num = i + 1
+      let cls = if num in error {
+        "terminal-line terminal-error"
+      } else if num in highlight {
+        "terminal-line terminal-hl"
+      } else {
+        "terminal-line"
+      }
+      html.elem("span", if line == "" { " " } else { format(line) }, attrs: ("class": cls))
+    }
+
+    html.elem(
+      "div",
+      {
+        if title != none {
+          html.elem("div", title, attrs: ("class": "terminal-header"))
+        }
+        html.elem("pre", html.elem("code", line-elems), attrs: ("class": "terminal-body"))
+      },
+      attrs: ("class": "terminal"),
+    )
+  } else {
+    block(
+      fill: theme.surface,
+      stroke: 0.6pt + theme.border,
+      radius: 3pt,
+      width: 100%,
+      clip: true,
+      {
+        if title != none {
+          block(
+            width: 100%,
+            inset: (x: 0.9em, y: 0.45em),
+            below: 0pt,
+            stroke: (bottom: 0.5pt + theme.border),
+            text(size: 0.8em, fill: theme.muted, font: "DejaVu Sans Mono", title),
+          )
+        }
+        block(
+          width: 100%,
+          inset: (y: 0.6em),
+          for (i, line) in lines.enumerate() {
+            let num = i + 1
+            let bg = if num in error {
+              rgb("#fee2e2")
+            } else if num in highlight {
+              rgb("#dcfce7")
+            } else {
+              none
+            }
+            block(
+              width: 100%,
+              fill: bg,
+              inset: (x: 0.9em, y: 0.2em),
+              above: 0pt,
+              below: 0pt,
+              text(size: 0.8em, font: "DejaVu Sans Mono", if line == "" { " " } else { format(line) }),
+            )
+          },
+        )
+      },
+    )
+  }
+}
+
+#let _shell-prompt = context {
+  if target() == "html" {
+    html.elem("span", "$ ", attrs: ("class": "terminal-prompt", "aria-hidden": "true"))
+  } else {
+    text(fill: theme.accent.darken(25%), "$ ")
+  }
+}
+
+#let _format-shell(line) = {
+  if line.starts-with("$ ") {
+    let rest = line.slice(2)
+    let comment-idx = rest.position(" #")
+    if comment-idx != none {
+      [#_shell-prompt#strong(rest.slice(0, comment-idx))#colored(theme.muted, rest.slice(comment-idx))]
+    } else {
+      [#_shell-prompt#strong(rest)]
+    }
+  } else if line.trim(at: start).starts-with("#") {
+    colored(theme.muted, line)
+  } else {
+    line
+  }
+}
+
+/// Shell command + output block (styles lines starting with `$ ` as commands).
+#let shell = terminal.with(format: _format-shell)
+
 /// Dual-target CeTZ canvas wrapper.
 #let canvas(body, ..args) = context {
   if target() == "html" {
