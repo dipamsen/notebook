@@ -94,7 +94,6 @@ function startHtmlDevServer(focusSlug, expose = false) {
       description: "",
       path: slug,
       date: new Date().toISOString().slice(0, 10),
-      pdf: false,
     };
   }
 

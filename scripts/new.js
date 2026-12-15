@@ -71,9 +71,6 @@ async function promptMissing(opts) {
 
     opts.description = (await rl.question("Description (optional): ")).trim();
 
-    const pdfAns = (await rl.question("Export PDF? [y/N]: ")).trim().toLowerCase();
-    opts.pdf = pdfAns === "y" || pdfAns === "yes";
-
     const draftAns = (await rl.question("Hide from homepage (draft)? [y/N]: ")).trim().toLowerCase();
     opts.hidden = draftAns === "y" || draftAns === "yes";
   } finally {
@@ -136,8 +133,8 @@ if (!opts.noIndex) {
     description,
     path: slug,
     date: isoDate,
-    pdf: opts.pdf,
   };
+  if (opts.pdf) entry.pdf = true;
   if (opts.hidden) entry.hidden = true;
 
   pages.push(entry);

@@ -7,6 +7,13 @@
     <language>en</language>
     <atom:link href="https://dipamsen.github.io/notebook/feed.xml" rel="self" type="application/rss+xml" />
     <item>
+      <title>Errno 24: Too many open files</title>
+      <link>https://dipamsen.github.io/notebook/page/metakgp-server-failures</link>
+      <guid isPermaLink="true">https://dipamsen.github.io/notebook/page/metakgp-server-failures</guid>
+      <pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Debugging an intermittent server failure. Or, a tour of metaKGP&apos;s server infrastructure.</description>
+    </item>
+    <item>
       <title>The perceptron, and beyond</title>
       <link>https://dipamsen.github.io/notebook/page/perceptron</link>
       <guid isPermaLink="true">https://dipamsen.github.io/notebook/page/perceptron</guid>

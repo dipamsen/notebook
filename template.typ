@@ -5,11 +5,14 @@
   boxed-content,
   callout,
   canvas,
+  colored,
   custom-css,
   diagram,
   frame,
   hscroll,
   numbered,
   polyfill-html,
+  shell,
+  terminal,
 )
 #import "lib/blog.typ": blog-post

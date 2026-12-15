@@ -41,5 +41,11 @@
     "path": "perceptron",
     "date": "2026-12-10",
     "pdf": false
+  },
+  {
+    "title": "Errno 24: Too many open files",
+    "description": "Debugging an intermittent server failure. Or, a tour of metaKGP's server infrastructure.",
+    "path": "metakgp-server-failures",
+    "date": "2026-12-15"
   }
 ]

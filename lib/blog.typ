@@ -64,6 +64,21 @@
     }
   }
 
+  // Open external links in a new tab (HTML only). Internal links and
+  // footnote anchors are left to Typst's default handling.
+  show link: it => context {
+    let external = type(it.dest) == str and (it.dest.starts-with("http://") or it.dest.starts-with("https://"))
+    if target() == "html" and external {
+      html.elem(
+        "a",
+        it.body,
+        attrs: ("href": it.dest, "target": "_blank", "rel": "noopener noreferrer"),
+      )
+    } else {
+      it
+    }
+  }
+
   show table: it => context {
     if target() == "html" {
       let column-gutter = it.fields().at("column-gutter")
