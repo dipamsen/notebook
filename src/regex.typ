@@ -6,6 +6,8 @@
 #show: blog-post.with(
   title: "Regular Expressions: From theory to practice",
   date: datetime(day: 30, month: 6, year: 2025),
+  description: "A deep dive into regular expressions, their underlying theory, and their implementation.",
+  pdf: true,
   zebraw: true,
 )
 

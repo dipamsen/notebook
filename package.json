@@ -8,11 +8,12 @@
     "compile": "node scripts/compile.js",
     "dev": "node scripts/dev.js",
     "watch:pdf": "node scripts/dev.js --pdf",
-    "serve": "serve"
+    "serve": "serve build"
   },
   "keywords": [],
   "author": "Dipam Sen",
   "license": "MIT",
+  "typst": "0.15.1",
   "devDependencies": {
     "serve": "^14.2.4"
   }

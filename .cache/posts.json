@@ -1,0 +1,75 @@
+{
+  "version": 1,
+  "posts": {
+    "100boxes": {
+      "path": "100boxes",
+      "title": "100 Boxes",
+      "date": "2024-02-19",
+      "description": "Overcomplicating simple probability results by using conditional probabilities and the total probability theorem.",
+      "pdf": false,
+      "html": true,
+      "hidden": false,
+      "builtAt": 1798225225324
+    },
+    "collisions": {
+      "path": "collisions",
+      "title": "Elastic Collisions",
+      "date": "2024-05-31",
+      "description": "Solutions to one and two dimensional elastic collisions of spheres.",
+      "pdf": true,
+      "html": true,
+      "hidden": false,
+      "builtAt": 1798225225331
+    },
+    "metakgp-server-failures": {
+      "path": "metakgp-server-failures",
+      "title": "Errno 24: Too many open files",
+      "date": "2026-12-15",
+      "description": "Debugging an intermittent server failure. Or, a tour of metaKGP's server infrastructure.",
+      "pdf": false,
+      "html": true,
+      "hidden": false,
+      "builtAt": 1798225225362
+    },
+    "perceptron": {
+      "path": "perceptron",
+      "title": "The perceptron, and beyond",
+      "date": "2026-12-10",
+      "description": "A story about the humble perceptron, and how it laid the foundations for modern deep learning.",
+      "pdf": false,
+      "html": true,
+      "hidden": false,
+      "builtAt": 1798225225368
+    },
+    "frost-diagrams": {
+      "path": "frost-diagrams",
+      "title": "Frost Diagrams",
+      "date": "2025-03-07",
+      "description": "Understanding redox behaviour of different species using Frost diagrams.",
+      "pdf": true,
+      "html": false,
+      "hidden": false,
+      "builtAt": 1798225225341
+    },
+    "markov": {
+      "path": "markov",
+      "title": "Markov Chains and Dynamic Programming",
+      "date": "2026-05-08",
+      "description": "Solving some probability problems using Markov chains and dynamic programming.",
+      "pdf": false,
+      "html": true,
+      "hidden": false,
+      "builtAt": 1798225225355
+    },
+    "regex": {
+      "path": "regex",
+      "title": "Regular Expressions: From theory to practice",
+      "date": "2025-06-30",
+      "description": "A deep dive into regular expressions, their underlying theory, and their implementation.",
+      "pdf": true,
+      "html": true,
+      "hidden": false,
+      "builtAt": 1798225225375
+    }
+  }
+}

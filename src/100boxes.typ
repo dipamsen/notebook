@@ -3,6 +3,7 @@
 #show: blog-post.with(
   title: "100 Boxes",
   date: datetime(day: 19, month: 2, year: 2024),
+  description: "Overcomplicating simple probability results by using conditional probabilities and the total probability theorem.",
 )
 
 #callout[A man have been given a random number from 1-100 and then sent to a room having 100 boxes containing a random number. He can check maximum of 50 boxes to find his number. What is the probability that he will find his number?]

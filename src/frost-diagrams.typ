@@ -3,7 +3,12 @@
 #import "@preview/typsium:0.2.0": ce
 #import "@preview/fletcher:0.5.6": diagram, edge, node
 
-#show: blog-post.with(title: "Frost Diagrams", date: datetime(day: 7, month: 3, year: 2025))
+#show: blog-post.with(
+  title: "Frost Diagrams",
+  date: datetime(day: 7, month: 3, year: 2025),
+  description: "Understanding redox behaviour of different species using Frost diagrams.",
+  pdf-only: true,
+)
 
 #show math.equation.where(block: false): math.display
 

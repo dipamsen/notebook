@@ -3,11 +3,11 @@
 #import "@preview/fletcher:0.5.8" as fletcher: edge, node
 #import "@preview/zebraw:0.6.1": zebraw
 
-#show: blog-post.with(title: "Markov Chains and Dynamic Programming", date: datetime(
-  day: 8,
-  month: 5,
-  year: 2026,
-))
+#show: blog-post.with(
+  title: "Markov Chains and Dynamic Programming",
+  date: datetime(day: 8, month: 5, year: 2026),
+  description: "Solving some probability problems using Markov chains and dynamic programming.",
+)
 
 Markov chains are a powerful mathematical tool for modelling a variety of random processes, and answering questions about them. Here, we look at what they are, and use them to solve some problems.
 

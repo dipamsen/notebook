@@ -6,18 +6,39 @@
 
 #let _make-pdf-title(body, date) = {
   block(text(body, size: 2.2em, weight: 700))
-  block(text(date.display("[month repr:long] [day], [year]"), size: 1em, fill: luma(90)))
+  if date != none {
+    block(text(date.display("[month repr:long] [day], [year]"), size: 1em, fill: luma(90)))
+  }
   v(1em)
 }
 
 #let blog-post(
   title: "",
-  date: datetime.today(),
+  date: none,
   description: "",
+  pdf: false,
+  pdf-only: false,
+  hidden: false,
+  image: none,
   zebraw: false,
   site: site-config,
   body,
 ) = {
+  let meta = (
+    title: title,
+    date: if date != none { date.display("[year]-[month]-[day]") },
+    description: description,
+    pdf: pdf or pdf-only,
+    html: not pdf-only,
+    hidden: hidden,
+    image: image,
+  )
+
+  // Fast path for tooling (`typst eval 'query(<post-meta>)' --input meta-only=true`).
+  if sys.inputs.at("meta-only", default: "false") == "true" {
+    return [#metadata(meta) <post-meta>]
+  }
+
   let standalone = sys.inputs.at("standalone", default: "false") == "true"
 
   set enum(tight: false)
@@ -101,11 +122,7 @@
   show figure.caption: text.with(0.9em, fill: theme.muted)
 
   // Expose post metadata for tooling (`typst eval 'query(<post-meta>)'`).
-  [#metadata((
-    title: title,
-    date: date.display("[year]-[month]-[day]"),
-    description: description,
-  )) <post-meta>]
+  [#metadata(meta) <post-meta>]
 
   if is-html {
     let rendered = [
@@ -141,7 +158,9 @@
                       attrs: ("class": "post-header"),
                       {
                         html.elem("h1", title)
-                        html.elem("div", attrs: ("class": "date"), date.display("[month repr:long] [day], [year]"))
+                        if date != none {
+                          html.elem("div", attrs: ("class": "date"), date.display("[month repr:long] [day], [year]"))
+                        }
                       },
                     )
                     rendered

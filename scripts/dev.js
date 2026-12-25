@@ -3,7 +3,18 @@ import http from "http";
 import os from "os";
 import path from "path";
 import { spawn } from "child_process";
-import { ROOT, compilePostHtml, loadConfig } from "./compile.js";
+import {
+  BUILD_DIR,
+  ROOT,
+  compileAll,
+  compilePostHtml,
+  copyStaticAssets,
+  generateListings,
+  listSlugs,
+  loadConfig,
+  queryPostMeta,
+  typstArgs,
+} from "./compile.js";
 
 const args = process.argv.slice(2);
 const exposeHost = args.includes("--host");
@@ -15,27 +26,10 @@ if (args.includes("--pdf")) {
     console.error("Usage: npm run watch:pdf -- <slug>");
     process.exit(1);
   }
-  const srcPath = path.join(ROOT, "src", `${slug}.typ`);
-  const pdfPath = path.join(ROOT, "page", `${slug}.pdf`);
-  const child = spawn(
-    "typst",
-    [
-      "watch",
-      srcPath,
-      "--root",
-      ROOT,
-      "--format",
-      "pdf",
-      "--features",
-      "html",
-      "--font-path",
-      path.join(ROOT, "assets/fonts"),
-      "--input",
-      "fmt=pdf",
-      pdfPath,
-    ],
-    { stdio: "inherit" },
-  );
+  const pdfDir = path.join(BUILD_DIR, "page");
+  fs.mkdirSync(pdfDir, { recursive: true });
+  const pdfPath = path.join(pdfDir, `${slug}.pdf`);
+  const child = spawn("typst", typstArgs("watch", slug, "pdf", pdfPath), { stdio: "inherit" });
   child.on("exit", (code) => process.exit(code ?? 0));
 } else {
   startHtmlDevServer(args.find((a) => !a.startsWith("-")), exposeHost);
@@ -86,15 +80,15 @@ function startHtmlDevServer(focusSlug, expose = false) {
     }
   }
 
-  function resolvePage(slug, pages) {
-    const found = pages.find((p) => p.path === slug);
-    if (found) return found;
-    return {
-      title: slug,
-      description: "",
-      path: slug,
-      date: new Date().toISOString().slice(0, 10),
-    };
+  // In-memory metadata of all posts for fast homepage/feed updates.
+  const posts = new Map();
+
+  function refreshListings(config = loadConfig()) {
+    try {
+      generateListings([...posts.values()], config);
+    } catch (err) {
+      console.error(`[error] homepage/feed: ${err.message}`);
+    }
   }
 
   let compiling = false;
@@ -109,24 +103,36 @@ function startHtmlDevServer(focusSlug, expose = false) {
       const batch = [...queued];
       queued = new Set();
       const config = loadConfig();
-      const targets = batch.includes("*")
-        ? focusSlug
-          ? [resolvePage(focusSlug, config.pages)]
-          : config.pages
-        : batch.map((s) => resolvePage(s, config.pages));
+      const targets = batch.includes("*") ? (focusSlug ? [focusSlug] : listSlugs()) : batch;
 
-      for (const page of targets) {
-        const srcPath = path.join(ROOT, "src", `${page.path}.typ`);
-        if (!fs.existsSync(srcPath)) continue;
+      for (const slug of targets) {
+        const srcPath = path.join(ROOT, "src", `${slug}.typ`);
+        if (!fs.existsSync(srcPath)) {
+          posts.delete(slug);
+          for (const ext of [".html", ".pdf"]) {
+            const out = path.join(BUILD_DIR, "page", `${slug}${ext}`);
+            if (fs.existsSync(out)) fs.unlinkSync(out);
+          }
+          console.log(`[removed] src/${slug}.typ`);
+          continue;
+        }
         const start = performance.now();
         try {
-          await compilePostHtml(page, config);
+          const post = await queryPostMeta(slug);
+          posts.set(slug, post);
+          if (post.html) {
+            await compilePostHtml(post, config);
+          } else {
+            const htmlPath = path.join(BUILD_DIR, "page", `${slug}.html`);
+            if (fs.existsSync(htmlPath)) fs.unlinkSync(htmlPath);
+          }
           const ms = Math.round(performance.now() - start);
-          console.log(`[rebuilt] page/${page.path}.html (${ms}ms)`);
+          console.log(`[rebuilt] src/${slug}.typ (${ms}ms)`);
         } catch (err) {
-          console.error(`[error] src/${page.path}.typ:\n${err.stderr || err.message}`);
+          console.error(`[error] src/${slug}.typ:\n${err.stderr || err.message}`);
         }
       }
+      refreshListings(config);
       broadcastReload();
     }
 
@@ -156,24 +162,40 @@ function startHtmlDevServer(focusSlug, expose = false) {
     debounce(`post:${slug}`, () => rebuild([slug]));
   });
 
-  // Watch shared Typst libs & HTML templates
-  for (const shared of ["lib", "templates", "template.typ", "site.json", "pages.json"]) {
+  // Watch shared Typst libs & the post template (affect every post)
+  for (const shared of ["lib", "template.typ", "site.json"]) {
     watchTarget(shared, () => {
       debounce("shared", () => rebuild(["*"]));
     });
   }
-
-  // Watch static assets that only need a browser reload
-  for (const asset of ["index.html", "style.css", "page/style-post.css"]) {
-    watchTarget(asset, (filename) => {
-      debounce(`asset:${asset}`, () => {
-        console.log(`[reload] ${filename}`);
+  watchTarget("templates", (filename) => {
+    if (filename === "index.html") {
+      debounce("index", () => {
+        console.log("[regenerated] build/index.html");
+        refreshListings();
         broadcastReload();
+      });
+    } else if (filename === "post.html") {
+      debounce("shared", () => rebuild(["*"]));
+    }
+  });
+
+  // Watch static stylesheets & assets, syncing into build/ before reloading
+  for (const dir of ["styles", "assets"]) {
+    watchTarget(dir, (filename) => {
+      debounce(`static:${dir}`, () => {
+        try {
+          copyStaticAssets();
+          console.log(`[synced] ${dir}/${filename}`);
+          broadcastReload();
+        } catch (err) {
+          console.error(`[error] static sync: ${err.message}`);
+        }
       });
     });
   }
 
-  // Local HTTP server with SSE live-reload
+  // Local HTTP server (serves strictly from build/) with SSE live-reload
   const server = http.createServer((req, res) => {
     const urlPath = decodeURIComponent((req.url || "/").split("?")[0]);
 
@@ -190,16 +212,17 @@ function startHtmlDevServer(focusSlug, expose = false) {
     }
 
     const rel = urlPath === "/" ? "index.html" : urlPath.replace(/^\/+/, "");
-    let filePath = path.resolve(ROOT, rel);
+    let filePath = path.resolve(BUILD_DIR, rel);
+    const isInsideBuild = (p) => p === BUILD_DIR || p.startsWith(BUILD_DIR + path.sep);
 
-    if (filePath.startsWith(ROOT) && (!fs.existsSync(filePath) || !fs.statSync(filePath).isFile())) {
+    if (isInsideBuild(filePath) && (!fs.existsSync(filePath) || !fs.statSync(filePath).isFile())) {
       const htmlFallback = `${filePath}.html`;
       if (fs.existsSync(htmlFallback) && fs.statSync(htmlFallback).isFile()) {
         filePath = htmlFallback;
       }
     }
 
-    if (!filePath.startsWith(ROOT) || !fs.existsSync(filePath) || !fs.statSync(filePath).isFile()) {
+    if (!isInsideBuild(filePath) || !fs.existsSync(filePath) || !fs.statSync(filePath).isFile()) {
       res.writeHead(404, { "Content-Type": "text/plain" });
       res.end("Not found");
       return;
@@ -231,11 +254,22 @@ function startHtmlDevServer(focusSlug, expose = false) {
         console.log(`  Network: http://${ip}:${port}${suffix}`);
       }
     }
-    if (focusSlug) {
-      console.log(`Watching src/${focusSlug}.typ...`);
-      await rebuild([focusSlug]);
-    } else {
-      console.log("Watching src/, lib/, templates/, and stylesheets for changes...");
+    compiling = true;
+    try {
+      const all = await compileAll({
+        slugs: focusSlug ? [focusSlug] : [],
+        pdf: false,
+      });
+      for (const p of all) posts.set(p.path, p);
+    } catch (err) {
+      console.error(`[error] ${err.message}`);
     }
+    compiling = false;
+    if (queued.size > 0) rebuild([]);
+    console.log(
+      focusSlug
+        ? `Watching src/${focusSlug}.typ...`
+        : "Watching src/, lib/, templates/, styles/, and assets/ for changes...",
+    );
   });
 }

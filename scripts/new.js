@@ -12,7 +12,6 @@ function parseArgs(argv) {
     description: "",
     pdf: false,
     hidden: false,
-    noIndex: false,
   };
 
   for (let i = 0; i < argv.length; i++) {
@@ -25,17 +24,14 @@ function parseArgs(argv) {
       opts.pdf = true;
     } else if (arg === "--draft" || arg === "--hidden") {
       opts.hidden = true;
-    } else if (arg === "--no-index") {
-      opts.noIndex = true;
     } else if (arg === "--help" || arg === "-h") {
       console.log(`Usage: npm run new -- <slug> [options]
 
 Options:
   -t, --title <text>   Post title (defaults to title-cased slug)
   -d, --desc <text>    Short description for homepage and meta tags
-      --pdf            Enable PDF export in pages.json
-      --draft          Add "hidden": true in pages.json
-      --no-index       Create src/<slug>.typ without modifying pages.json
+      --pdf            Also export a PDF version (pdf: true)
+      --draft          Hide from the homepage and feed (hidden: true)
 
 Run without arguments for interactive prompts.`);
       process.exit(0);
@@ -98,25 +94,17 @@ if (fs.existsSync(srcPath)) {
   process.exit(1);
 }
 
-const pagesPath = path.join(ROOT, "pages.json");
-const pages = JSON.parse(fs.readFileSync(pagesPath, "utf8"));
-if (!opts.noIndex && pages.some((p) => p.path === slug)) {
-  console.error(`Entry already exists in pages.json for "${slug}"`);
-  process.exit(1);
-}
-
 const now = new Date();
 const year = now.getFullYear();
 const month = now.getMonth() + 1;
 const day = now.getDate();
-const isoDate = `${year}-${String(month).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
 
 const typstContent = `#import "../template.typ": blog-post, callout, canvas, diagram, hscroll, theme
 
 #show: blog-post.with(
   title: "${escapeTypstString(title)}",
   date: datetime(day: ${day}, month: ${month}, year: ${year}),
-  description: "${escapeTypstString(description)}",
+  description: "${escapeTypstString(description)}",${opts.pdf ? "\n  pdf: true," : ""}${opts.hidden ? "\n  hidden: true," : ""}
 )
 
 Write your intro here.
@@ -127,19 +115,6 @@ Write your intro here.
 fs.writeFileSync(srcPath, typstContent, "utf8");
 console.log(`Created src/${slug}.typ`);
 
-if (!opts.noIndex) {
-  const entry = {
-    title,
-    description,
-    path: slug,
-    date: isoDate,
-  };
-  if (opts.pdf) entry.pdf = true;
-  if (opts.hidden) entry.hidden = true;
-
-  pages.push(entry);
-  fs.writeFileSync(pagesPath, JSON.stringify(pages, null, 2) + "\n", "utf8");
-  console.log(`Added "${slug}" to pages.json${opts.hidden ? " (hidden draft)" : ""}`);
-}
+if (opts.hidden) console.log("Marked as a draft (hidden: true): it won't appear on the homepage or feed.");
 
 console.log(`\nNext: npm run dev -- ${slug}`);
